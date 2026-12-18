@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="pbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e9f0ff"/>
+      <stop offset="1" stop-color="#cfdffa"/>
+    </linearGradient>
+    <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#dfe8f8"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="180" fill="url(#pbg)"/>
+  <circle cx="252" cy="42" r="52" fill="#ffffff" opacity="0.35"/>
+  <circle cx="60" cy="130" r="40" fill="#ffffff" opacity="0.22"/>
+
+  <!-- المكتب -->
+  <rect x="0" y="132" width="320" height="48" fill="url(#desk)"/>
+  <rect x="0" y="132" width="320" height="3" fill="#ffffff" opacity="0.8"/>
+
+  <!-- الأم -->
+  <g>
+    <path d="M196 132c0-26 16-44 38-44s38 18 38 44z" fill="#e7d9c6"/>
+    <path d="M208 132c0-24 12-42 26-42s26 18 26 42z" fill="#f3e8d8"/>
+    <circle cx="234" cy="82" r="17" fill="#f6cda6"/>
+    <path d="M217 82c0-14 8-23 17-23s17 9 17 23c0-3 6-8 6-16 0-13-10-21-23-21s-23 8-23 21c0 8 6 13 6 16z" fill="#f3e8d8"/>
+    <path d="M217 84c0 12 8 19 17 19s17-7 17-19c0-2-1-3-2-2-4 5-9 8-15 8s-11-3-15-8c-1-1-2 0-2 2z" fill="#f3e8d8"/>
+    <circle cx="228" cy="82" r="2" fill="#2b2b3a"/>
+    <circle cx="241" cy="82" r="2" fill="#2b2b3a"/>
+    <path d="M230 90c2 2 7 2 9 0" stroke="#c98b63" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+  </g>
+
+  <!-- الابن -->
+  <g>
+    <path d="M104 132c0-22 14-38 33-38s33 16 33 38z" fill="#2f6bff"/>
+    <path d="M104 132c0-22 14-38 33-38s33 16 33 38z" fill="#3d7bff" opacity="0.35"/>
+    <circle cx="137" cy="76" r="18" fill="#f6cda6"/>
+    <path d="M119 74c0-13 8-21 18-21s18 8 18 21c0-4-4-9-9-9-3 4-14 5-20 3-4 1-7 3-7 6z" fill="#221d2e"/>
+    <circle cx="130" cy="77" r="2" fill="#2b2b3a"/>
+    <circle cx="144" cy="77" r="2" fill="#2b2b3a"/>
+    <path d="M132 85c2 2 8 2 10 0" stroke="#c98b63" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+  </g>
+
+  <!-- اللابتوب -->
+  <g transform="translate(120 100)">
+    <rect x="0" y="0" width="80" height="50" rx="5" fill="#12275a"/>
+    <rect x="4" y="4" width="72" height="42" rx="3" fill="#dfe9ff"/>
+    <rect x="10" y="10" width="34" height="4" rx="2" fill="#9fb7e2"/>
+    <rect x="10" y="19" width="52" height="3" rx="1.5" fill="#c3d3ef"/>
+    <rect x="10" y="26" width="44" height="3" rx="1.5" fill="#c3d3ef"/>
+    <rect x="10" y="33" width="26" height="7" rx="3.5" fill="#2f6bff"/>
+    <path d="M-6 50h92l-6 8H0z" fill="#c9d7f2"/>
+  </g>
+
+  <!-- عناصر ديكور -->
+  <g fill="#ffffff" opacity="0.7">
+    <circle cx="42" cy="46" r="3"/>
+    <circle cx="66" cy="30" r="2"/>
+    <circle cx="286" cy="120" r="2.5"/>
+  </g>
+</svg>

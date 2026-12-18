@@ -1,0 +1,93 @@
+/* =====================================================================
+   GigZ v8 — اتجاه تاني: من غير صناديق عايمة. عرض كامل، حدود رقيقة، خط أكبر
+   ===================================================================== */
+:root{
+  --bg:#FFFFFF;
+  --bg-soft:#F7F8FA;
+  --card:#FFFFFF;
+  --ink:#0A0D14;
+  --ink-2:#3D4657;
+  --muted:#66707F;
+  --line:#E7E9EE;
+  --line-2:#F1F2F5;
+  --blue:#3B5BFD;
+  --blue-soft:#EEF1FF;
+  --radius:12px;
+  --shadow:none;
+  --shadow-lg:0 1px 2px rgba(10,13,20,.06);
+}
+html,body{background:var(--bg)!important;}
+.shell{
+  display:grid!important;
+  grid-template-columns:248px minmax(0,1fr)!important;
+  gap:0!important;padding:0!important;max-width:none!important;
+  align-items:stretch!important;
+}
+/* الشريط الجانبي: جزء من الصفحة، مش كارت عايم */
+.side{
+  position:sticky!important;top:0!important;
+  height:100vh!important;
+  border-radius:0!important;
+  background:var(--bg)!important;
+  border:0!important;
+  border-inline-end:1px solid var(--line)!important;
+  box-shadow:none!important;
+  padding:18px 12px 14px!important;
+  overflow:auto;
+}
+.side-brand{border-bottom:0!important;padding:4px 10px 18px!important;margin-bottom:6px!important;}
+.side-brand .name{color:var(--ink)!important;font-weight:800!important;letter-spacing:-.02em!important;}
+.side-brand .name span{color:var(--blue)!important;}
+.side-brand .tag{color:var(--muted)!important;}
+.side-brand .cap{background:var(--blue)!important;box-shadow:none!important;border-radius:10px!important;}
+.side-nav a{
+  color:var(--ink-2)!important;font-weight:600!important;border-radius:8px!important;
+  padding:9px 12px!important;font-size:13.5px!important;
+}
+.side-nav a:hover{background:var(--bg-soft)!important;color:var(--ink)!important;}
+.side-nav a.active,.side a.active,.side-nav a[aria-current="page"]{
+  background:var(--blue-soft)!important;color:var(--blue)!important;box-shadow:none!important;
+}
+.side-nav a.active svg{color:var(--blue)!important;}
+.side-nav .nav-sep{background:var(--line-2)!important;margin:10px 8px!important;}
+.side-help{background:var(--bg-soft)!important;border:0!important;border-radius:10px!important;color:var(--ink-2)!important;}
+.side-help svg{color:var(--ink-2)!important;}
+
+/* المحتوى */
+.main{gap:22px!important;padding:0!important;}
+.topbar{
+  border-radius:0!important;border:0!important;border-bottom:1px solid var(--line)!important;
+  box-shadow:none!important;padding:12px 28px!important;background:var(--bg)!important;
+  position:sticky!important;top:0!important;z-index:30;
+}
+.main > :not(.topbar){margin-inline:28px;}
+.main > :not(.topbar):last-child{margin-bottom:28px;}
+
+/* عناوين أكبر */
+.home-head,.page-head{padding:26px 0 2px!important;}
+.home-head h1,.page-head h1,.page-head h2{font-size:34px!important;font-weight:800!important;letter-spacing:-.035em!important;line-height:1.15!important;}
+.home-head p,.page-head p{font-size:14.5px!important;color:var(--muted)!important;}
+.home-date{background:var(--bg-soft)!important;border:0!important;border-radius:8px!important;color:var(--ink-2)!important;}
+
+/* الكروت: حدود رقيقة، من غير ظل */
+.card,.pcard,.stat3,.mkt-toolbar,.buybox{
+  border-radius:12px!important;border:1px solid var(--line)!important;box-shadow:none!important;background:var(--bg)!important;
+}
+.card-head{border-bottom:1px solid var(--line-2)!important;}
+.pcard:hover{transform:none!important;box-shadow:none!important;border-color:#C9CED8!important;}
+.stat3::before{display:none!important;}
+.stat3{border:0!important;border-inline-start:0!important;padding:0 0 0 0!important;background:transparent!important;min-height:0!important;}
+.stat3 b{font-size:30px!important;}
+.cat-strip a{border-radius:8px!important;background:var(--bg)!important;border:1px solid var(--line)!important;color:var(--ink-2)!important;}
+.cat-strip a.on{background:var(--ink)!important;color:#fff!important;border-color:var(--ink)!important;}
+.mkt-toolbar select,.mkt-toolbar .search{border-radius:8px!important;}
+.btn{border-radius:8px!important;}
+
+/* رؤوس الصفحات: بدون أي خلفية أو تدرّج في الوضعين */
+.home-head,.page-head{background:transparent!important;background-image:none!important;box-shadow:none!important;border:0!important;}
+html[data-theme="dark"] .home-head,html[data-theme="dark"] .page-head{background:transparent!important;background-image:none!important;}
+html[data-theme="dark"] .main{background:var(--bg)!important;}
+
+/* زرار الصوت */
+.sfx-btn.off{opacity:.42;}
+.sfx-btn svg{width:17px;height:17px;}
