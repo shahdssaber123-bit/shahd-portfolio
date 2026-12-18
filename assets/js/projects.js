@@ -69,34 +69,5 @@ window.PROJECTS = [
     shot: "assets/img/projects/card-waste.webp",
     url: "https://shahdssaber123-bit.github.io/shahd-portfolio/wastetovalue/"
   },
-  {
-    name: "Dental Clinic",
-    nameAr: "عيادة أسنان",
-    domain: "Clinic system",
-    domainAr: "نظام عيادة",
-    problem: "A clinic day lives in an appointment book: double bookings, no history at the chair, and no record of what was done.",
-    problemAr: "يوم العيادة كله في دفتر مواعيد: حجوزات متكررة، ومفيش تاريخ للمريض على الكرسي، ومفيش سجل للي اتعمل.",
-    built: "A PHP and MySQL system for appointments, patient records and treatment history, with a reception view and a chair-side view.",
-    builtAr: "نظام PHP و MySQL للمواعيد وسجلات المرضى وتاريخ العلاج، بشاشة للاستقبال وشاشة جنب الكرسي.",
-    outcome: "Reception books against real availability, and the dentist opens the patient's history in the chair.",
-    outcomeAr: "الاستقبال يحجز على المتاح فعلًا، والدكتور يفتح تاريخ المريض وهو على الكرسي.",
-    stack: ["PHP", "MySQL", "JavaScript"],
-    shot: "assets/img/projects/card-dental.webp",
-    url: ""
-  },
-  {
-    name: "Restaurant System",
-    nameAr: "نظام مطعم",
-    domain: "Restaurant system",
-    domainAr: "نظام مطعم",
-    problem: "Orders pass from the table to the kitchen on paper and get lost in the noise.",
-    problemAr: "الطلبات بتمشي من الطاولة للمطبخ على ورق وبتضيع في الزحمة.",
-    built: "A PHP and MySQL system covering the menu, orders and tables, with a front-of-house view and a kitchen view.",
-    builtAr: "نظام PHP و MySQL للمنيو والطلبات والطاولات، بشاشة للصالة وشاشة للمطبخ.",
-    outcome: "An order taken at the table reaches the kitchen once, with the table attached.",
-    outcomeAr: "الطلب اللي بيتاخد على الطاولة يوصل المطبخ مرة واحدة، ومربوط برقم الطاولة.",
-    stack: ["PHP", "MySQL", "JavaScript"],
-    shot: "assets/img/projects/card-restaurant.webp",
-    url: ""
-  },
+
 ];
