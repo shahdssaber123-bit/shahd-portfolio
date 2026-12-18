@@ -8,8 +8,7 @@
       (function () {
         var path = location.pathname;
         var base = null;
-        if (path.indexOf('/shahd-portfolio/tripfit-staging') === 0) base = '/shahd-portfolio/tripfit-staging';
-        else if (path.indexOf('/shahd-portfolio/tripfit') === 0) base = '/shahd-portfolio/tripfit';
+        if (path.indexOf('/shahd-portfolio/tripfit') === 0) base = '/shahd-portfolio/tripfit';
         else if (path.indexOf('/shahd-portfolio/wastetovalue') === 0) base = '/shahd-portfolio/wastetovalue';
         if (!base) { location.replace('/shahd-portfolio/'); return; }
         var b = document.createElement('base');
