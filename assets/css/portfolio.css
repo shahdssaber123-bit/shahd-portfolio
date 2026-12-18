@@ -1224,7 +1224,7 @@ body::after{content:"";position:fixed;inset:0;z-index:300;pointer-events:none;ba
 .message-form__end p{margin:0;color:rgba(244,236,229,.68);font-size:clamp(12px,1vw,14px)}
 .contact{grid-template-columns:minmax(0,1.55fr) minmax(0,.75fr)}
 .step p,.orbit__card p{color:rgba(244,236,229,.72)}
-.skills li{background:#231617;border-color:rgba(244,236,229,.22);color:#F4ECE5}
+.skills li{background:#231617;color:#F4ECE5;border-color:rgba(244,236,229,.22)}
 @media(max-width:700px){.contact,.message-form__row{grid-template-columns:minmax(0,1fr)}.message-form__end button{width:100%;justify-content:center}}
 .about__photo .about__main{object-position:50% 0%}
 .case__idx{padding:4px 7px;background:rgba(18,10,11,.91);color:#F4ECE5;border:1px solid rgba(244,236,229,.19);border-radius:5px}
@@ -1580,7 +1580,7 @@ body{background:#F7F2EC;color:#1A1210}
 
 .step p,.orbit__card p{color:rgba(26,18,16,.72)}
 
-.skills li{background:#231617;border-color:rgba(26,18,16,.22);color:#F4ECE5}
+.skills li{background:#231617;color:#F4ECE5;border-color:rgba(26,18,16,.22)}
 
 .case__idx{padding:4px 7px;background:rgba(247,242,236,.91);color:#1A1210;border:1px solid rgba(26,18,16,.19);border-radius:5px}
 
@@ -1912,3 +1912,17 @@ html[lang="ar"] .crt__desc{letter-spacing:0}
 .nav{top:0!important;padding:12px 22px!important;background:#F7F1EA!important;border-bottom:1px solid rgba(26,18,16,.10)!important;box-shadow:0 10px 24px -22px rgba(20,1,0,.5)!important}
 .progress{top:79px!important;z-index:205!important;height:2px!important}
 @media (min-width:900px){.nav{padding:14px 22px!important}.progress{top:71px!important}}
+
+/* ---------- contrast pass: text inside the service mocks ----------
+   Each colour below was measured against the ground that element actually
+   renders on, and clears 4.5:1 there. Surfaces are untouched. */
+.art--shop .tile__name{color:#F4ECE5!important}
+.art--shop .tile__price{color:#DA9183!important}
+.mini__field{color:#F4ECE5!important}
+.mini__field--ok{color:#9FE7C2!important}
+.mini__lbl{color:#5E4A46!important}
+.mini__bar span{color:#D2B9B4!important}
+.axis span{color:#C9B4AB!important}
+.dev__tags span{color:#5E4A46!important}
+.sizes i{color:#F4ECE5!important;border-color:rgba(244,236,229,.30)!important}
+.sizes i.on{color:#F7EFE8!important}
