@@ -380,7 +380,7 @@ html[dir="rtl"] .progress{transform-origin:100% 50%}
 .bars i:nth-child(even){background:linear-gradient(180deg,#E8939F,#C4435C)}
 .axis{display:flex;justify-content:space-between;font-size:7.5px;color:rgba(20,1,0,.42)}
 .art--shop .tile{background:#fff;border-radius:10px;padding:9px;display:flex;flex-direction:column;gap:5px;box-shadow:0 12px 30px -18px rgba(20,1,0,.4)}
-.tile__img{display:block;height:64px;border-radius:6px;position:relative;overflow:hidden;background:linear-gradient(140deg,#E4D3C5,#BFA491)}
+.tile__img{display:block;height:34px;border-radius:6px;position:relative;overflow:hidden;background:linear-gradient(140deg,#E4D3C5,#BFA491)}
 .tile__img::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(104deg,rgba(255,255,255,.24) 0 5px,rgba(255,255,255,0) 5px 12px),radial-gradient(120% 80% at 28% 18%,rgba(255,255,255,.4),rgba(255,255,255,0) 62%)}
 .tile__name{font-size:9px;letter-spacing:0;text-transform:none;color:var(--ink)}
 .tile__price{font-family:var(--serif);font-size:13px;color:var(--crimson);letter-spacing:0}
