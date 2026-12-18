@@ -6,6 +6,22 @@
     <link rel="icon" type="image/svg+xml" href="/shahd-portfolio/tripfit/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>tripfit</title>
+    <script>
+      (function () {
+        var B = '/shahd-portfolio/tripfit';
+        var p = location.pathname;
+        if (p.indexOf(B) === 0) {
+          history.replaceState(history.state, '', (p.slice(B.length) || '/') + location.search + location.hash);
+        }
+        ['pushState', 'replaceState'].forEach(function (m) {
+          var o = history[m];
+          history[m] = function (s, t, u) {
+            if (typeof u === 'string' && u.charAt(0) === '/' && u.indexOf(B) !== 0) { u = B + u; }
+            return o.call(history, s, t, u);
+          };
+        });
+      })();
+    </script>
     <script type="module" crossorigin src="/shahd-portfolio/tripfit/assets/index-znCqenLp.js"></script>
     <link rel="stylesheet" crossorigin href="/shahd-portfolio/tripfit/assets/index-B_R8-4nu.css">
   </head>
