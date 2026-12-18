@@ -849,11 +849,11 @@ html[dir="rtl"] .progress{transform-origin:100% 50%}
 .hero__name{position:relative;display:block}
 .hn{display:block}
 .hn--lat{font-family:"Bodoni","Times New Roman",serif;letter-spacing:-.035em;transition:opacity .52s var(--ease-out),transform .52s var(--ease-out),filter .52s var(--ease-out)}
-.hn--ar{position:absolute;left:0;right:0;top:50%;font-family:"Amiri",serif;font-weight:700;font-size:.9em;line-height:1;letter-spacing:0;text-align:center;opacity:0;transform:translateY(calc(-50% + 12px));filter:blur(10px);transition:opacity .52s var(--ease-out),transform .52s var(--ease-out),filter .52s var(--ease-out);pointer-events:none}
+.hn--ar{position:absolute;left:0;right:0;top:50%;font-family:"Cairo",sans-serif;font-weight:700;font-size:1em;line-height:1.1;letter-spacing:0;text-align:center;opacity:0;transform:translateY(calc(-50% + 12px));filter:blur(10px);transition:opacity .52s var(--ease-out),transform .52s var(--ease-out),filter .52s var(--ease-out);pointer-events:none}
 .hero__name[data-script="ar"] .hn--lat{opacity:0;transform:translateY(-12px);filter:blur(10px)}
 .hero__name[data-script="ar"] .hn--ar{opacity:1;transform:translateY(-50%);filter:none}
 html[dir="rtl"] .hn--ar{text-align:center}
-@media (max-width:899px){ .hn--ar{font-size:.94em} }
+@media (max-width:899px){ .hn--ar{font-size:1em} }
 @media (prefers-reduced-motion: reduce){ .hn--lat,.hn--ar{transition:none} }
 
 /* ---------- About: arch frame + a small portrait card that rises on scroll ---------- */
@@ -865,6 +865,39 @@ html[dir="rtl"] .hn--ar{text-align:center}
 @media (max-width:380px){
 }
 @media (prefers-reduced-motion: reduce){
+}
+
+/* ---------- Hero name: the formal name, or the name she goes by ---------- */
+.hero__name .hn--alt{opacity:0;visibility:hidden;pointer-events:none}
+.hero__name .hn--lat.hn--alt{position:absolute;left:0;right:0;top:0;text-align:center}
+.hero__name[data-name="personal"][data-script="lat"] .hn--lat.hn--formal{opacity:0;transform:translateY(-12px);filter:blur(10px)}
+.hero__name[data-name="personal"][data-script="lat"] .hn--lat.hn--alt{opacity:1;visibility:visible;transform:none;filter:none}
+.hero__name[data-name="personal"][data-script="ar"] .hn--ar.hn--formal{opacity:0;transform:translateY(calc(-50% + 12px));filter:blur(10px)}
+.hero__name[data-name="personal"][data-script="ar"] .hn--ar.hn--alt{opacity:1;visibility:visible;transform:translateY(-50%);filter:none}
+.hero__name .hn.typing .ch{opacity:0}
+.hero__name .hn.typing.run .ch{opacity:1;transition:opacity .24s linear;transition-delay:calc(var(--ch) * 70ms)}
+@media (prefers-reduced-motion: reduce){ .hero__name .hn.typing .ch{opacity:1!important;transition:none!important} }
+
+.nameswitch{display:flex;align-items:center;gap:0;font-family:var(--sans,"Inter",system-ui,-apple-system,sans-serif);font-size:10px;font-weight:600;letter-spacing:.17em;text-transform:uppercase;line-height:1}
+.nameswitch__opt{appearance:none;-webkit-appearance:none;background:none;border:0;padding:9px 1px;margin:0;font:inherit;color:var(--ink);opacity:.34;cursor:pointer;position:relative;transition:opacity .3s var(--ease),color .3s var(--ease)}
+.nameswitch__opt:hover{opacity:.72}
+.nameswitch__opt:focus-visible{outline:1px solid var(--accent-copy,#8B2E2E);outline-offset:4px}
+.nameswitch__opt.is-on{opacity:1;color:var(--accent-copy,#8B2E2E)}
+.nameswitch__opt::after{content:"";position:absolute;left:1px;right:1px;bottom:3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:0 50%;transition:transform .45s var(--ease-out)}
+.nameswitch__opt.is-on::after{transform:scaleX(1)}
+html[dir="rtl"] .nameswitch__opt::after{transform-origin:100% 50%}
+.nameswitch__sep{width:12px;height:1px;background:currentColor;opacity:.22;margin:0 9px}
+.nameswitch__ar{display:none}
+html[lang="ar"] .nameswitch__lat{display:none}
+html[lang="ar"] .nameswitch__ar{display:inline}
+html[lang="ar"] .nameswitch{font-family:"Rubik Arabic","Cairo",sans-serif;letter-spacing:0;font-weight:600;font-size:11px}
+@media (min-width:900px){
+  .nameswitch{position:absolute;z-index:6;inset-inline-start:calc(var(--pad) + 34px);top:calc(var(--nav-h) + 17px + clamp(80px,11.4vw,172px) * .8 + 20px)}
+}
+@media (max-width:899px){
+  .hero__name{position:relative}
+  .nameswitch{justify-content:center;margin:0 0 8px}
+  .nameswitch__opt{padding:6px 1px}
 }
 
 /* ============================================================
@@ -884,6 +917,15 @@ html[dir="rtl"] .hn--ar{text-align:center}
   font-weight:400 700;font-style:normal;font-display:swap;
   unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
+/* Rubik Arabic: the UI face. Cairo draws its isolated waw with an ascending
+   stem and a flat flag, which reads as a Latin "g" when it sits between two
+   Latin tokens ("Laravel وPHP"). Rubik's waw is a plain round bowl and tail. */
+@font-face{
+  font-family:"Rubik Arabic";
+  src:url("../fonts/rubik-arabic.woff2") format("woff2");
+  font-weight:400 700;font-style:normal;font-display:swap;
+  unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;
+}
 @font-face{
   font-family:"Amiri";
   src:url("../fonts/amiri-arabic-400.woff2") format("woff2");
@@ -898,10 +940,10 @@ html[dir="rtl"] .hn--ar{text-align:center}
 }
 
 html[lang="ar"]{
-  --sans:"Cairo",system-ui,sans-serif;
-  --disp:"Cairo",system-ui,sans-serif;
-  --serif:"Amiri","Cairo",serif;
-  --heavy:"Cairo",system-ui,sans-serif;
+  --sans:"Rubik Arabic","Cairo",system-ui,sans-serif;
+  --disp:"Rubik Arabic","Cairo",system-ui,sans-serif;
+  --serif:"Amiri","Rubik Arabic","Cairo",serif;
+  --heavy:"Rubik Arabic","Cairo",system-ui,sans-serif;
 }
 
 html[lang="ar"] body{font-family:var(--sans);letter-spacing:0}
@@ -911,17 +953,16 @@ html[lang="ar"] .card-h,
 html[lang="ar"] .cta__title,
 html[lang="ar"] .cta__logo,
 html[lang="ar"] .intro__name{font-family:"Amiri",serif;font-weight:700;letter-spacing:0}
-html[lang="ar"] .hero__name{font-size:clamp(72px,17.4vw,262px);line-height:1.04;text-align:center}
 html[lang="ar"] .hero__tag,
 html[lang="ar"] .hero__head,
 html[lang="ar"] .nav__links,
 html[lang="ar"] .pill,
 html[lang="ar"] .eyebrow,
-html[lang="ar"] .chip{font-family:"Cairo",sans-serif;letter-spacing:0;text-transform:none}
+html[lang="ar"] .chip{font-family:"Rubik Arabic","Cairo",sans-serif;letter-spacing:0;text-transform:none}
 html[lang="ar"] .hero__tag,html[lang="ar"] .hero__head{font-weight:700;line-height:1.25}
 html[lang="ar"] .h2{font-size:clamp(28px,3.4vw,54px);line-height:1.28}
-html[lang="ar"] .proj__name,html[lang="ar"] .svc__body h3,html[lang="ar"] .tl__body h3{font-family:"Cairo",sans-serif;font-weight:700;letter-spacing:0}
-html[lang="ar"] .count{font-family:"Cairo",sans-serif;font-weight:700}
+html[lang="ar"] .proj__name,html[lang="ar"] .svc__body h3,html[lang="ar"] .tl__body h3{font-family:"Rubik Arabic","Cairo",sans-serif;font-weight:700;letter-spacing:0}
+html[lang="ar"] .count{font-family:"Rubik Arabic","Cairo",sans-serif;font-weight:700}
 
 /* direction fixes the layout cannot infer */
 html[dir="rtl"] .rail{left:auto;right:22px}
@@ -945,9 +986,7 @@ html[dir="rtl"] .eyebrow::before{order:1;margin-left:0;margin-right:10px}
 }
 
 /* Arabic display name: never let it run past the viewport */
-html[lang="ar"] .hero__name{font-size:clamp(34px,9.6vw,150px);line-height:1.05;white-space:normal;overflow-wrap:break-word;max-width:100%}
 @media (max-width:899px){
-  html[lang="ar"] .hero__name{font-size:clamp(34px,11.4vw,64px);text-align:center;padding:0 14px}
 }
 html[lang="ar"] body{overflow-x:hidden}
 
@@ -977,8 +1016,9 @@ html[dir="rtl"] .band__track,html[dir="rtl"] .ribbon__track{animation-direction:
 }
 
 /* ---------- final: Arabic name at the same weight as the English one ---------- */
-html[lang="ar"] .hero__name{font-size:clamp(72px,17vw,256px)!important;line-height:1.02;text-align:center;letter-spacing:0}
-@media (max-width:899px){ html[lang="ar"] .hero__name{font-size:clamp(46px,14.5vw,72px)!important} }
+/* Arabic hero name: own class, own scale, own face - never inherits the Latin clamp */
+html[lang="ar"] .hero__name{font-family:"Cairo",sans-serif;font-weight:700;font-size:clamp(52px,17vw,96px);line-height:1.12;letter-spacing:0;text-align:center;white-space:normal;overflow-wrap:break-word;max-width:100%}
+@media (min-width:900px){html[lang="ar"] .hero__name{font-size:clamp(60px,8.6vw,124px);line-height:1.1}}
 
 /* Behance mark: the svg <text> must not inherit RTL direction or it clips to a fragment */
 .rail svg text,html[dir="rtl"] .rail svg text{direction:ltr;unicode-bidi:isolate;text-anchor:start}
@@ -1070,10 +1110,12 @@ body{background:#120A0B;color:#F4ECE5}
     width:100%!important;max-width:100%!important;margin:0 0 12px!important;
     padding:0 12px!important;box-sizing:border-box!important;
     text-align:center!important;white-space:nowrap!important;
+    /* the masthead size is per-language: the Latin name is tracked, the Arabic one never is */
     font-size:clamp(30px,10.4vw,54px)!important;line-height:1!important;letter-spacing:-.022em!important;
     transform:none!important;
   }
   .hn--lat{white-space:nowrap}
+  html[lang="ar"] .hero__name{font-size:clamp(38px,12.4vw,56px)!important;line-height:1.14!important;letter-spacing:0!important;margin-bottom:4px!important}
 }
 /* burger: --ink is bone on the oxblood ground, so the light pill hid its lines */
 .nav__burger{background:rgba(255,255,255,.07)!important;border:1px solid rgba(244,236,229,.26)!important}
@@ -1084,7 +1126,7 @@ body{background:#120A0B;color:#F4ECE5}
 /* the glow must follow her outline, never a rectangle */
 .hero__figure::before{display:none!important}
 /* masthead: real air under the nav */
-@media (min-width:900px){ .hero__name{font-size:clamp(80px,11.4vw,172px)!important} }
+@media (min-width:900px){ html[lang="en"] .hero__name{font-size:clamp(80px,11.4vw,172px)!important} }
 /* mobile: keep the chat button off the ticker band */
 /* the floating chat button must clear the ticker band at every width */
 .chat{bottom:calc(59px + 18px)!important}
@@ -1136,7 +1178,7 @@ body{background:#120A0B;color:#F4ECE5}
 .case__close:hover{background:rgba(139,46,46,.28);border-color:rgba(196,101,90,.6)}
 .work.is-expanded .case:not(.is-open){opacity:.42;transition:opacity .45s ease}
 .case__hit:focus-visible{outline:2px solid #C4655A;outline-offset:4px}
-html[lang="ar"] .case__name{font-family:"Cairo",sans-serif;font-weight:700;letter-spacing:0}
+html[lang="ar"] .case__name{font-family:"Rubik Arabic","Cairo",sans-serif;font-weight:700;letter-spacing:0}
 html[lang="ar"] .case__domain,html[lang="ar"] .case__h,html[lang="ar"] .case__stack li,html[lang="ar"] .case__close{letter-spacing:0}
 @media (max-width:1100px){
   .work{grid-template-columns:repeat(2,minmax(0,1fr))!important}

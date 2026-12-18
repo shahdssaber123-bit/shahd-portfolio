@@ -148,7 +148,8 @@
     if (reduce) return;
     var name = document.querySelector(".hero__name");
     if (!name || name.dataset.typed === "1") return;
-    var host = name.querySelector(".hn--lat");
+    var personal = name.getAttribute("data-name") === "personal";
+    var host = name.querySelector(personal ? ".hn--lat.hn--alt" : ".hn--lat.hn--formal");
     if (!host) return;
     name.dataset.typed = "1";
     var i = 0;
@@ -176,4 +177,78 @@
     window.setTimeout(function () { name.classList.remove("typing", "run"); }, (i - 1) * 175 + 600);
   }
   document.addEventListener("portfolio:hero-ready", typeName);
+
+  /* ---------- hero name: the formal name, or the name she goes by ---------- */
+  (function () {
+    var name = document.querySelector(".hero__name");
+    var btns = [].slice.call(document.querySelectorAll(".nameswitch__opt"));
+    if (!name || !btns.length) return;
+    var KEY = "portfolio:name";
+    var latFormal = name.querySelector(".hn--lat.hn--formal");
+    var latAlt = name.querySelector(".hn--lat.hn--alt");
+    var src = new Map();
+    [latFormal, latAlt].forEach(function (el) { if (el) src.set(el, el.innerHTML); });
+
+    function words(set) {
+      return set === "personal" ? { en: "Shah Shah", ar: "شهشه" } : { en: "Shahd Saber", ar: "شهد صابر" };
+    }
+    function paint(set) {
+      name.setAttribute("data-name", set);
+      btns.forEach(function (b) {
+        var on = b.getAttribute("data-name-set") === set;
+        b.classList.toggle("is-on", on);
+        b.setAttribute("aria-pressed", String(on));
+      });
+      var w = words(set);
+      name.setAttribute("aria-label", document.documentElement.lang === "ar" ? w.ar : w.en);
+      var introWords = document.querySelectorAll(".intro__words span");
+      if (introWords.length === 2) {
+        var parts = set === "personal" ? ["SHAH", "SHAH"] : ["SHAHD", "SABER"];
+        introWords[0].textContent = parts[0];
+        introWords[1].textContent = parts[1];
+      }
+    }
+    function typeInto(host) {
+      if (!host || reduce) return;
+      host.innerHTML = src.get(host);
+      var i = 0;
+      (function walk(node) {
+        for (var n = node.firstChild; n; ) {
+          var next = n.nextSibling;
+          if (n.nodeType === 3) {
+            var frag = document.createDocumentFragment();
+            for (var c = 0; c < n.nodeValue.length; c++) {
+              var sp = document.createElement("span");
+              sp.className = "ch";
+              sp.style.setProperty("--ch", i++);
+              sp.textContent = n.nodeValue.charAt(c);
+              frag.appendChild(sp);
+            }
+            node.replaceChild(frag, n);
+          } else if (n.nodeType === 1) { walk(n); }
+          n = next;
+        }
+      })(host);
+      if (!i) return;
+      host.classList.remove("typing", "run");
+      void host.offsetWidth;
+      host.classList.add("typing", "run");
+      window.setTimeout(function () { host.classList.remove("typing", "run"); }, (i - 1) * 70 + 600);
+    }
+    function set(next, animate) {
+      var current = name.getAttribute("data-name") || "formal";
+      if (next === current) return;
+      paint(next);
+      try { localStorage.setItem(KEY, next); } catch (e) {}
+      if (!animate) return;
+      if (document.documentElement.lang === "ar") return; /* Arabic joins letter to letter, so it cross-fades instead */
+      typeInto(next === "personal" ? latAlt : latFormal);
+    }
+    var stored = "formal";
+    try { stored = localStorage.getItem(KEY) === "personal" ? "personal" : "formal"; } catch (e) {}
+    paint(stored);
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () { set(b.getAttribute("data-name-set"), true); });
+    });
+  })();
 })();

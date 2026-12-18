@@ -453,11 +453,11 @@ html[dir="rtl"] .progress{transform-origin:100% 50%}
 .hero__name{position:relative;display:block}
 .hn{display:block}
 .hn--lat{font-family:"Bodoni","Times New Roman",serif;letter-spacing:-.035em;transition:opacity .52s var(--ease-out),transform .52s var(--ease-out),filter .52s var(--ease-out)}
-.hn--ar{position:absolute;left:0;right:0;top:50%;font-family:"Amiri",serif;font-weight:700;font-size:.9em;line-height:1;letter-spacing:0;text-align:center;opacity:0;transform:translateY(calc(-50% + 12px));filter:blur(10px);transition:opacity .52s var(--ease-out),transform .52s var(--ease-out),filter .52s var(--ease-out);pointer-events:none}
+.hn--ar{position:absolute;left:0;right:0;top:50%;font-family:"Cairo",sans-serif;font-weight:700;font-size:1em;line-height:1.1;letter-spacing:0;text-align:center;opacity:0;transform:translateY(calc(-50% + 12px));filter:blur(10px);transition:opacity .52s var(--ease-out),transform .52s var(--ease-out),filter .52s var(--ease-out);pointer-events:none}
 .hero__name[data-script="ar"] .hn--lat{opacity:0;transform:translateY(-12px);filter:blur(10px)}
 .hero__name[data-script="ar"] .hn--ar{opacity:1;transform:translateY(-50%);filter:none}
 html[dir="rtl"] .hn--ar{text-align:center}
-@media (max-width:899px){ .hn--ar{font-size:.94em} }
+@media (max-width:899px){ .hn--ar{font-size:1em} }
 @media (prefers-reduced-motion: reduce){ .hn--lat,.hn--ar{transition:none} }
 
 /* ---------- About: arch frame + a small portrait card that rises on scroll ---------- */
@@ -469,4 +469,37 @@ html[dir="rtl"] .hn--ar{text-align:center}
 @media (max-width:380px){
 }
 @media (prefers-reduced-motion: reduce){
+}
+
+/* ---------- Hero name: the formal name, or the name she goes by ---------- */
+.hero__name .hn--alt{opacity:0;visibility:hidden;pointer-events:none}
+.hero__name .hn--lat.hn--alt{position:absolute;left:0;right:0;top:0;text-align:center}
+.hero__name[data-name="personal"][data-script="lat"] .hn--lat.hn--formal{opacity:0;transform:translateY(-12px);filter:blur(10px)}
+.hero__name[data-name="personal"][data-script="lat"] .hn--lat.hn--alt{opacity:1;visibility:visible;transform:none;filter:none}
+.hero__name[data-name="personal"][data-script="ar"] .hn--ar.hn--formal{opacity:0;transform:translateY(calc(-50% + 12px));filter:blur(10px)}
+.hero__name[data-name="personal"][data-script="ar"] .hn--ar.hn--alt{opacity:1;visibility:visible;transform:translateY(-50%);filter:none}
+.hero__name .hn.typing .ch{opacity:0}
+.hero__name .hn.typing.run .ch{opacity:1;transition:opacity .24s linear;transition-delay:calc(var(--ch) * 70ms)}
+@media (prefers-reduced-motion: reduce){ .hero__name .hn.typing .ch{opacity:1!important;transition:none!important} }
+
+.nameswitch{display:flex;align-items:center;gap:0;font-family:var(--sans,"Inter",system-ui,-apple-system,sans-serif);font-size:10px;font-weight:600;letter-spacing:.17em;text-transform:uppercase;line-height:1}
+.nameswitch__opt{appearance:none;-webkit-appearance:none;background:none;border:0;padding:9px 1px;margin:0;font:inherit;color:var(--ink);opacity:.34;cursor:pointer;position:relative;transition:opacity .3s var(--ease),color .3s var(--ease)}
+.nameswitch__opt:hover{opacity:.72}
+.nameswitch__opt:focus-visible{outline:1px solid var(--accent-copy,#8B2E2E);outline-offset:4px}
+.nameswitch__opt.is-on{opacity:1;color:var(--accent-copy,#8B2E2E)}
+.nameswitch__opt::after{content:"";position:absolute;left:1px;right:1px;bottom:3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:0 50%;transition:transform .45s var(--ease-out)}
+.nameswitch__opt.is-on::after{transform:scaleX(1)}
+html[dir="rtl"] .nameswitch__opt::after{transform-origin:100% 50%}
+.nameswitch__sep{width:12px;height:1px;background:currentColor;opacity:.22;margin:0 9px}
+.nameswitch__ar{display:none}
+html[lang="ar"] .nameswitch__lat{display:none}
+html[lang="ar"] .nameswitch__ar{display:inline}
+html[lang="ar"] .nameswitch{font-family:"Rubik Arabic","Cairo",sans-serif;letter-spacing:0;font-weight:600;font-size:11px}
+@media (min-width:900px){
+  .nameswitch{position:absolute;z-index:6;inset-inline-start:calc(var(--pad) + 34px);top:calc(var(--nav-h) + 17px + clamp(80px,11.4vw,172px) * .8 + 20px)}
+}
+@media (max-width:899px){
+  .hero__name{position:relative}
+  .nameswitch{justify-content:center;margin:0 0 8px}
+  .nameswitch__opt{padding:6px 1px}
 }

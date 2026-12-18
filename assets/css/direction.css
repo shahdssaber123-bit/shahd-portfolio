@@ -85,10 +85,12 @@ body{background:#120A0B;color:#F4ECE5}
     width:100%!important;max-width:100%!important;margin:0 0 12px!important;
     padding:0 12px!important;box-sizing:border-box!important;
     text-align:center!important;white-space:nowrap!important;
+    /* the masthead size is per-language: the Latin name is tracked, the Arabic one never is */
     font-size:clamp(30px,10.4vw,54px)!important;line-height:1!important;letter-spacing:-.022em!important;
     transform:none!important;
   }
   .hn--lat{white-space:nowrap}
+  html[lang="ar"] .hero__name{font-size:clamp(38px,12.4vw,56px)!important;line-height:1.14!important;letter-spacing:0!important;margin-bottom:4px!important}
 }
 /* burger: --ink is bone on the oxblood ground, so the light pill hid its lines */
 .nav__burger{background:rgba(255,255,255,.07)!important;border:1px solid rgba(244,236,229,.26)!important}
@@ -99,7 +101,7 @@ body{background:#120A0B;color:#F4ECE5}
 /* the glow must follow her outline, never a rectangle */
 .hero__figure::before{display:none!important}
 /* masthead: real air under the nav */
-@media (min-width:900px){ .hero__name{font-size:clamp(80px,11.4vw,172px)!important} }
+@media (min-width:900px){ html[lang="en"] .hero__name{font-size:clamp(80px,11.4vw,172px)!important} }
 /* mobile: keep the chat button off the ticker band */
 /* the floating chat button must clear the ticker band at every width */
 .chat{bottom:calc(59px + 18px)!important}
@@ -151,7 +153,7 @@ body{background:#120A0B;color:#F4ECE5}
 .case__close:hover{background:rgba(139,46,46,.28);border-color:rgba(196,101,90,.6)}
 .work.is-expanded .case:not(.is-open){opacity:.42;transition:opacity .45s ease}
 .case__hit:focus-visible{outline:2px solid #C4655A;outline-offset:4px}
-html[lang="ar"] .case__name{font-family:"Cairo",sans-serif;font-weight:700;letter-spacing:0}
+html[lang="ar"] .case__name{font-family:"Rubik Arabic","Cairo",sans-serif;font-weight:700;letter-spacing:0}
 html[lang="ar"] .case__domain,html[lang="ar"] .case__h,html[lang="ar"] .case__stack li,html[lang="ar"] .case__close{letter-spacing:0}
 @media (max-width:1100px){
   .work{grid-template-columns:repeat(2,minmax(0,1fr))!important}

@@ -141,7 +141,8 @@
     var hn = document.getElementById("hero-title");
     if (hn) {
       hn.setAttribute("data-script", l === "ar" ? "ar" : "lat");
-      hn.setAttribute("aria-label", l === "ar" ? "شهد صابر" : "Shahd Saber");
+      var pn = hn.getAttribute("data-name") === "personal";
+      hn.setAttribute("aria-label", l === "ar" ? (pn ? "شهشه" : "شهد صابر") : (pn ? "Shah Shah" : "Shahd Saber"));
       if (!silent) hn.setAttribute("data-flip", "off");
     }
     var lab = document.getElementById("lang-label");
