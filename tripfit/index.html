@@ -20,18 +20,14 @@
             return o.call(history, s, t, u);
           };
         });
+        setTimeout(function () {
+          var q = location.pathname + location.search + location.hash;
+          if (q.indexOf(B) !== 0) { history.replaceState(history.state, '', q); }
+        }, 900);
       })();
     </script>
-    <script>
-      setTimeout(function () {
-        var p = location.pathname + location.search + location.hash;
-        if (p.indexOf('/shahd-portfolio/tripfit') !== 0) {
-          history.replaceState(history.state, '', p);
-        }
-      }, 900);
-    </script>
-    <script type="module" crossorigin src="/shahd-portfolio/tripfit/assets/app-v2.js"></script>
-    <link rel="stylesheet" crossorigin href="/shahd-portfolio/tripfit/assets/app-v2.css">
+    <script type="module" crossorigin src="/shahd-portfolio/tripfit/assets/app-v3.js"></script>
+    <link rel="stylesheet" crossorigin href="/shahd-portfolio/tripfit/assets/app-v3.css">
   </head>
   <body>
     <div id="root"></div>
