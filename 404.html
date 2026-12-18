@@ -3,11 +3,38 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Waste-to-Value</title>
-    <script>if(location.pathname.indexOf('/shahd-portfolio/wastetovalue')!==0){location.replace('/shahd-portfolio/');}</script>
-    <link rel="icon" type="image/svg+xml" href="/shahd-portfolio/wastetovalue/favicon.svg" />
-    <script type="module" crossorigin src="/shahd-portfolio/wastetovalue/assets/index-DmLzMtZz.js"></script>
-    <link rel="stylesheet" crossorigin href="/shahd-portfolio/wastetovalue/assets/index-CX5KFHZb.css">
+    <title>Waste-to-Value / TripFit demos</title>
+    <script>
+      (function () {
+        var path = location.pathname;
+        var base = null;
+        if (path.indexOf('/shahd-portfolio/tripfit') === 0) base = '/shahd-portfolio/tripfit';
+        else if (path.indexOf('/shahd-portfolio/wastetovalue') === 0) base = '/shahd-portfolio/wastetovalue';
+        if (!base) { location.replace('/shahd-portfolio/'); return; }
+        var b = document.createElement('base');
+        b.href = base + '/';
+        document.head.appendChild(b);
+        fetch(base + '/index.html')
+          .then(function (r) { return r.text(); })
+          .then(function (html) {
+            var doc = new DOMParser().parseFromString(html, 'text/html');
+            doc.querySelectorAll('link[rel=stylesheet]').forEach(function (l) {
+              document.head.appendChild(l.cloneNode(true));
+            });
+            var t = doc.querySelector('title');
+            if (t) document.title = t.textContent;
+            doc.querySelectorAll('script').forEach(function (old) {
+              var s = document.createElement('script');
+              for (var i = 0; i < old.attributes.length; i++) {
+                s.setAttribute(old.attributes[i].name, old.attributes[i].value);
+              }
+              s.text = old.textContent;
+              document.body.appendChild(s);
+            });
+          })
+          .catch(function () { location.replace('/shahd-portfolio/'); });
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
