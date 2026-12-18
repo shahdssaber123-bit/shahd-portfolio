@@ -1,0 +1,88 @@
+/* ============================================================
+   Shahd Saber — responsive
+   ============================================================ */
+
+@media (max-width: 1180px) {
+  .skills { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .nav__links { gap: 22px; }
+}
+
+@media (max-width: 1024px) {
+  :root { --pad: 32px; }
+  .hero__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 0.78fr); }
+  .hero__title { font-size: clamp(58px, 10.6vw, 120px); }
+  .about { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }
+  .contact { grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr) minmax(0, 0.8fr); }
+}
+
+@media (max-width: 860px) {
+  :root { --nav-h: 64px; --pad: 22px; }
+  .nav__links, .nav__cta { display: none; }
+  .nav__burger { display: block; }
+  .nav__bar { gap: 16px; }
+
+  .hero { min-height: auto; padding-top: 18px; }
+  .hero__grid {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 28px;
+    padding-top: 10px;
+  }
+  .hero__copy { order: 2; padding-bottom: 8px; }
+  .hero__portrait {
+    order: 1;
+    justify-self: start;
+    max-width: 100%;
+    width: 100%;
+  }
+  .hero__portrait img {
+    height: auto;
+    aspect-ratio: 16 / 11;
+    object-position: 50% 26%;
+    -webkit-mask-image: linear-gradient(to bottom, #000 78%, rgba(0,0,0,0.72) 93%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 78%, rgba(0,0,0,0.72) 93%, transparent 100%);
+  }
+  .hero__frame { inset: 12px -12px -12px 12px; }
+  .hero__portrait figcaption { display: none; }
+  .hero__title { font-size: clamp(52px, 15.6vw, 92px); margin-top: 14px; }
+  .hero__lede { font-size: 15px; }
+  .marquee { margin-top: 26px; }
+
+  .about { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+  .about__photo { width: min(76%, 300px); justify-self: start; }
+  .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+
+  .list__item { grid-template-columns: 56px minmax(0, 1fr); gap: 10px; padding: 22px 0; }
+  .list__body h3 { font-size: clamp(22px, 5.4vw, 28px); }
+
+  .cards { grid-template-columns: minmax(0, 1fr); }
+  .card__row { padding: 18px; }
+  .arrow { width: 46px; height: 46px; }
+
+  .stats__list { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .stats__list li { border-left: 0; padding-left: 0; border-top: 1px solid rgba(245,239,235,0.16); padding-top: 20px; }
+  .stats__list li:first-child { border-top: 0; padding-top: 0; }
+  .stats .count { font-size: 58px; }
+
+  .work { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  .proj--wide .proj__shot { aspect-ratio: 16 / 10; }
+
+  .contact { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .contact__big { font-size: clamp(24px, 7.4vw, 34px); }
+
+  .cta__panel { flex-direction: column; align-items: flex-start; padding: 34px 24px; gap: 24px; }
+  .cta__mark { font-size: 64px; opacity: 0.5; }
+  .cta__title { font-size: clamp(36px, 10.4vw, 54px); }
+
+  .foot__row { justify-content: flex-start; gap: 10px 20px; }
+}
+
+@media (max-width: 460px) {
+  .h2 { font-size: clamp(32px, 9.6vw, 42px); }
+  .hero__title { font-size: clamp(46px, 14.6vw, 74px); }
+  .hero__badges { gap: 6px; }
+  .badge { font-size: 9.5px; padding: 6px 10px; }
+  .hero__actions .btn { flex: 1 1 100%; justify-content: center; }
+  .facts { gap: 14px 22px; }
+  .proj__head { flex-wrap: wrap; }
+}
