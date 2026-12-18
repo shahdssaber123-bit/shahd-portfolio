@@ -85,7 +85,7 @@
         if (!p) return NodeFilter.FILTER_REJECT;
         var tag = p.nodeName;
         if (tag === "SCRIPT" || tag === "STYLE") return NodeFilter.FILTER_REJECT;
-        if (p.closest && p.closest("[data-no-i18n]")) return NodeFilter.FILTER_REJECT;
+        if (p.closest && p.closest("[data-no-i18n], #loader, .count, .rule")) return NodeFilter.FILTER_REJECT;
         return n.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
       }
     });
@@ -122,8 +122,10 @@
   function lang() { return html.getAttribute("lang") === "ar" ? "ar" : "en"; }
 
   function applyLang(l, silent) {
+    document.dispatchEvent(new Event("portfolio:language"));
     collectIfNeeded();
     nodes.forEach(function (rec) {
+      if (!rec.host && !rec.node.isConnected) return;
       var raw = rec.en, key = raw.trim();
       if (l === "ar" && Object.prototype.hasOwnProperty.call(AR, key)) {
         var lead = raw.match(/^\s*/)[0], trail = raw.match(/\s*$/)[0];
@@ -136,12 +138,25 @@
     });
     html.setAttribute("lang", l);
     html.setAttribute("dir", l === "ar" ? "rtl" : "ltr");
+    var hn = document.getElementById("hero-title");
+    if (hn) {
+      hn.setAttribute("data-script", l === "ar" ? "ar" : "lat");
+      hn.setAttribute("aria-label", l === "ar" ? "شهد صابر" : "Shahd Saber");
+      if (!silent) hn.setAttribute("data-flip", "off");
+    }
     var lab = document.getElementById("lang-label");
     if (lab) lab.textContent = l === "ar" ? "EN" : "AR";
     var lb = document.getElementById("lang");
-    if (lb) lb.setAttribute("aria-label", l === "ar" ? "Switch to English" : "التبديل إلى العربية");
+    if (lb) lb.setAttribute("aria-label", l === "ar" ? "EN، التبديل إلى الإنجليزية" : "AR, switch to Arabic");
     document.title = l === "ar" ? (AR["Shahd Saber — Junior Full-Stack Web Developer"] || document.title) : "Shahd Saber — Junior Full-Stack Web Developer";
+    var labelPairs = [["#chat, #chat-nav", "Contact Shahd", "تواصل مع شهد"], [".nav__mark", "Shahd Saber, home", "شهد صابر، الرئيسية"], ["#back-top", "Back to top", "العودة إلى أعلى الصفحة"], [".nav__links", "Sections", "الأقسام"], [".menu__nav", "Mobile sections", "أقسام الموقع"], ["#numbers", "Numbers", "أرقام"], [".about__main", "Portrait of Shahd Saber", "صورة شهد صابر"], [".hero__figure img", "Shahd Saber", "شهد صابر"]];
+    labelPairs.forEach(function(pair){document.querySelectorAll(pair[0]).forEach(function(el){el.setAttribute(el.tagName === "IMG" ? "alt" : "aria-label", pair[l === "ar" ? 2 : 1]);});});
+    var sound = document.getElementById("sound");
+    if (sound) sound.setAttribute("aria-label", l === "ar" ? (Sound.isOn() ? "كتم الصوت" : "تشغيل الصوت") : (Sound.isOn() ? "Mute sound" : "Unmute sound"));
+    var menu = document.getElementById("burger");
+    if (menu) menu.setAttribute("aria-label", l === "ar" ? (menu.getAttribute("aria-expanded") === "true" ? "إغلاق القائمة" : "فتح القائمة") : (menu.getAttribute("aria-expanded") === "true" ? "Close menu" : "Open menu"));
     if (window.__renderWork) window.__renderWork();
+    if (window.__renderCerts) window.__renderCerts();
     if (!silent) {
       Loader.run(l === "ar" ? "جارٍ التحميل" : "Loading", 320);
       Sound.open();
@@ -154,26 +169,17 @@
   if (langBtn) langBtn.addEventListener("click", function () {
     var next = lang() === "ar" ? "en" : "ar";
     localStorage.setItem(LANG_KEY, next);
-    applyLang(next);
+    if (!reduce && typeof document.startViewTransition === "function") document.startViewTransition(function () {applyLang(next,true);});
+    else applyLang(next,true);
+    Sound.open();
   });
+  collectIfNeeded();
   var savedLang = localStorage.getItem(LANG_KEY) || "en";
   if (savedLang === "ar") applyLang("ar", true);
 
-  /* ---------------- theme ---------------- */
-  var THEME_KEY = "shahd-theme";
-  var themeBtn = document.getElementById("theme");
-  function setTheme(t) {
-    html.setAttribute("data-theme", t);
-    localStorage.setItem(THEME_KEY, t);
-    if (themeBtn) themeBtn.setAttribute("aria-label", t === "dark" ? "Switch to light" : "Switch to dark");
-  }
-  if (themeBtn) themeBtn.addEventListener("click", function () {
-    var next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    setTheme(next);
-    Loader.run(next === "dark" ? "Night mode" : "Day mode", 300);
-    Sound.click();
-  });
-  setTheme(localStorage.getItem(THEME_KEY) || "light");
+  /* ---------------- theme: light only, by design ---------------- */
+  try { localStorage.removeItem("shahd-theme"); } catch (e) {}
+  html.removeAttribute("data-theme");
 
   /* ---------------- mute ---------------- */
   var soundBtn = document.getElementById("sound");
@@ -182,16 +188,12 @@
     soundBtn.addEventListener("click", function () {
       var on = Sound.toggle();
       soundBtn.setAttribute("aria-pressed", String(!on));
-      soundBtn.setAttribute("aria-label", on ? "Mute sound" : "Unmute sound");
-      Loader.run(on ? "Sound on" : "Muted", 240);
+      soundBtn.setAttribute("aria-label", lang() === "ar" ? (on ? "كتم الصوت" : "تشغيل الصوت") : (on ? "Mute sound" : "Unmute sound"));
+      Loader.run(lang() === "ar" ? (on ? "الصوت يعمل" : "تم كتم الصوت") : (on ? "Sound on" : "Muted"), 240);
     });
   }
 
   /* ---------------- sound on every action ---------------- */
-  document.addEventListener("pointerover", function (e) {
-    var t = e.target.closest && e.target.closest("a,button,.proj__shot,.svc__card");
-    if (t && t !== window.__lastHover) { window.__lastHover = t; Sound.hover(); }
-  }, { passive: true });
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("a,button");
     if (!a) return;
@@ -205,130 +207,21 @@
     }
   });
 
-  /* ---------------- assistant ---------------- */
-  var assist = document.getElementById("assist");
-  var chatBtn = document.getElementById("chat");
-  var closeBtn = document.getElementById("assist-close");
-  var log = document.getElementById("assist-log");
-  var form = document.getElementById("assist-form");
-  var input = document.getElementById("assist-input");
-  var chips = document.getElementById("assist-chips");
-
-  var KB = {
-    en: {
-      title: "Ask about Shahd",
-      sub: "Answers from this page",
-      placeholder: "Ask about her work, stack, availability",
-      greet: "Hi. I can tell you what Shahd builds, the stack she works in, her projects, her background or how to reach her.",
-      chips: ["What does she build?", "Which stack?", "Show me her projects", "Is she available?", "How do I contact her?"],
-      answers: [
-        { k: ["project", "work", "built", "portfolio", "case"], a: "Seven products: Waste to Value (graduation project), Dental Clinic, Restaurant System, Small Pro ERP, TripFit, GigZ and Tafseelk. Four of them are on this page with screenshots; scroll to Works." },
-        { k: ["stack", "tech", "laravel", "php", "react", "mysql", "javascript", "skill", "language"], a: "Laravel and PHP on the server, MySQL underneath, React and JavaScript on the front, with hand-written HTML and CSS, and Git for version control." },
-        { k: ["study", "university", "degree", "education", "graduate", "graduated", "capital", "helwan"], a: "She graduates in 2026 in Business Information Systems from Capital University, formerly Helwan University." },
-        { k: ["available", "hire", "job", "freelance", "work with", "start", "open"], a: "She is available now, for a junior full-stack role or freelance work. Start a project from the hero or email her directly." },
-        { k: ["contact", "email", "reach", "linkedin", "github", "phone"], a: "shahdssaber123@gmail.com, or LinkedIn at linkedin.com/in/shahdsaber. GitHub is github.com/shahdssaber123-bit." },
-        { k: ["certificat", "depi", "meta", "course", "award"], a: "Four certificates, including a Certificate of Appreciation for leading a team on the DEPI Software Development programme, and 20 hours in the Meta AI Academy." },
-        { k: ["service", "offer", "do for", "help me", "price", "cost", "quote"], a: "Web applications end to end, ERP and dashboard systems, online stores, and front-end work in React. Pricing depends on scope, so it is worth a short message." },
-        { k: ["where", "based", "location", "live", "cairo", "obour", "egypt"], a: "Obour, Qalyubia, Egypt. She works remotely and on site." },
-        { k: ["who", "about", "her", "shahd"], a: "Shahd Saber Abdelmohsen, a junior full-stack web developer and a 2026 Business Information Systems graduate. She has built seven products so far, from a dental clinic system to an ERP." }
-      ],
-      fallback: "I answer from what is on this page, so I may not have that one. Try her projects, her stack, her background, availability, or how to reach her, or email shahdssaber123@gmail.com."
-    },
-    ar: {
-      title: "اسأل عن شهد",
-      sub: "إجابات من هذه الصفحة",
-      placeholder: "اسأل عن عملها أو تقنياتها أو توفرها",
-      greet: "أهلًا. أقدر أقولك شهد بتبني إيه، والتقنيات اللي بتشتغل بيها، ومشاريعها، وخلفيتها، وإزاي تتواصل معاها.",
-      chips: ["بتبني إيه؟", "إيه التقنيات؟", "وريني مشاريعها", "متاحة للعمل؟", "إزاي أتواصل معاها؟"],
-      answers: [
-        { k: ["مشروع", "مشاريع", "أعمال", "شغل", "بورتوفوليو"], a: "سبعة منتجات: Waste to Value (مشروع التخرج)، ونظام عيادة أسنان، ونظام مطعم، وSmall Pro ERP، وTripFit، وGigZ، وTafseelk. أربعة منهم معروضين هنا بصور، انزل لقسم الأعمال." },
-        { k: ["تقني", "تقنيات", "لارافيل", "بي إتش بي", "رياكت", "ماي سيكول", "جافا", "مهارات"], a: "Laravel وPHP على الخادم، وMySQL في قاعدة البيانات، وReact وJavaScript في الواجهة، مع HTML وCSS مكتوبين يدويًا، وGit لإدارة الإصدارات." },
-        { k: ["دراسة", "جامعة", "كلية", "تخرج", "بكالوريوس", "كابيتال", "حلوان"], a: "بتتخرج 2026 في نظم معلومات الأعمال من جامعة كابيتال، سابقًا جامعة حلوان." },
-        { k: ["متاحة", "شغل", "وظيفة", "فريلانس", "توظيف", "أبدأ"], a: "متاحة الآن، لدور مبتدئ في تطوير الويب المتكامل أو عمل حر. ابدأ مشروعًا من أعلى الصفحة أو ابعتلها إيميل." },
-        { k: ["تواصل", "إيميل", "ايميل", "لينكد", "جيت", "تليفون", "رقم"], a: "shahdssaber123@gmail.com، أو لينكد إن على linkedin.com/in/shahdsaber، وجيت هَب على github.com/shahdssaber123-bit." },
-        { k: ["شهادة", "شهادات", "دبي", "ميتا", "كورس", "تدريب"], a: "أربع شهادات، منها شهادة تقدير لقيادة فريق في برنامج DEPI لتطوير البرمجيات، و20 ساعة في أكاديمية Meta للذكاء الاصطناعي." },
-        { k: ["خدمة", "خدمات", "بتقدم", "سعر", "تكلفة", "أسعار"], a: "تطبيقات ويب كاملة، وأنظمة ERP ولوحات تحكم، ومتاجر إلكترونية، وشغل واجهات بـReact. السعر بيتحدد حسب حجم الشغل، فالأفضل رسالة قصيرة." },
-        { k: ["فين", "مكان", "مقيمة", "القاهرة", "العبور", "مصر"], a: "العبور، القليوبية، مصر. وبتشتغل عن بُعد وفي المكان." },
-        { k: ["مين", "عنها", "شهد", "نبذة"], a: "شهد صابر عبد المحسن، مطوّرة ويب متكاملة المكدّس، وخريجة 2026 في نظم معلومات الأعمال. بنت سبعة منتجات حتى الآن، من نظام عيادة أسنان إلى نظام ERP." }
-      ],
-      fallback: "بجاوب من محتوى الصفحة دي، فممكن ميكونش عندي الإجابة. جرّب تسأل عن مشاريعها أو تقنياتها أو خلفيتها أو توفرها أو طريقة التواصل، أو ابعت إيميل على shahdssaber123@gmail.com."
-    }
-  };
-
-  function kb() { return KB[lang()] || KB.en; }
-
-  function addMsg(text, me) {
-    if (!log) return null;
-    var d = document.createElement("div");
-    d.className = "assist__msg" + (me ? " assist__msg--me" : "");
-    d.innerHTML = text;
-    log.appendChild(d);
-    log.scrollTop = log.scrollHeight;
-    return d;
-  }
-
-  function answer(q) {
-    var s = (q || "").toLowerCase();
-    var list = kb().answers;
-    for (var i = 0; i < list.length; i++) {
-      for (var j = 0; j < list[i].k.length; j++) {
-        if (s.indexOf(list[i].k[j]) !== -1) return list[i].a;
-      }
-    }
-    return kb().fallback;
-  }
-
-  function ask(q) {
-    if (!q || !q.trim()) return;
-    addMsg(q.replace(/[<>&]/g, ""), true);
-    Loader.show(lang() === "ar" ? "بيدوّر" : "Looking");
-    setTimeout(function () {
-      Loader.hide();
-      addMsg(answer(q));
-      Sound.success();
-    }, 420);
-  }
-
-  function fillChips() {
-    if (!chips) return;
-    chips.innerHTML = "";
-    kb().chips.forEach(function (c) {
-      var b = document.createElement("button");
-      b.type = "button"; b.textContent = c;
-      b.addEventListener("click", function () { ask(c); });
-      chips.appendChild(b);
-    });
-  }
-
-  function openAssist() {
-    if (!assist) return;
-    assist.classList.add("is-open");
-    assist.setAttribute("aria-hidden", "false");
-    if (chatBtn) chatBtn.classList.add("is-active");
-    if (!log.dataset.ready) {
-      var t = kb();
-      var head = document.querySelector("#assist-title"), sub = document.querySelector("#assist-sub");
-      if (head) head.textContent = t.title;
-      if (sub) sub.textContent = t.sub;
-      if (input) input.placeholder = t.placeholder;
-      addMsg(t.greet);
-      fillChips();
-      log.dataset.ready = "1";
-    }
-    Loader.run(lang() === "ar" ? "جارٍ الفتح" : "Opening", 260);
-    Sound.open();
-    setTimeout(function () { if (input) input.focus(); }, 260);
-  }
-  function closeAssist() {
-    if (!assist) return;
-    assist.classList.remove("is-open");
-    assist.setAttribute("aria-hidden", "true");
-    if (chatBtn) chatBtn.classList.remove("is-active");
-  }
-  if (chatBtn) chatBtn.addEventListener("click", function () { assist.classList.contains("is-open") ? closeAssist() : openAssist(); });
-  if (closeBtn) closeBtn.addEventListener("click", closeAssist);
-  if (form) form.addEventListener("submit", function (e) { e.preventDefault(); ask(input.value); input.value = ""; });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeAssist(); });
+  /* Mailto leaves the final send in the visitor's email app. */
+  var composer = document.getElementById("contact-form");
+  if (composer) composer.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var data = new FormData(composer);
+    var name = String(data.get("name") || "").trim().replace(/[\r\n]+/g," ");
+    var email = String(data.get("email") || "").trim();
+    var message = String(data.get("message") || "").trim();
+    if (!name || !message) return;
+    var arabic = lang() === "ar";
+    var subject = (arabic ? "استفسار عن مشروع من " : "Project enquiry from ") + name;
+    var bodyText = message + "\r\n\r\n" + name + "\r\n" + email;
+    var address = document.querySelector(".contact__mail").getAttribute("href");
+    window.location.href = address + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(bodyText);
+  });
 
   /* ---------------- motion ---------------- */
   // scroll progress line
@@ -349,14 +242,6 @@
   window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
 
-  // marquee speeds up a little with scroll velocity, then settles
-  var tracks = document.querySelectorAll(".ribbon__track,.band__track");
-  var lastY = window.scrollY, vel = 0;
-  window.addEventListener("scroll", function () {
-    var y = window.scrollY; vel = Math.min(6, Math.abs(y - lastY) / 12); lastY = y;
-    tracks.forEach(function (t) { t.style.animationDuration = (44 - vel * 5).toFixed(0) + "s"; });
-  }, { passive: true });
-
   // section headings arrive with a wipe
   if (!reduce && "IntersectionObserver" in window) {
     var hio = new IntersectionObserver(function (es) {
@@ -368,4 +253,65 @@
       document.querySelectorAll(".h2,.card-h,.cta__title").forEach(function (el) { el.classList.add("is-wipe"); });
     }, 700);
   }
+
+  // about: More / Less
+  (function () {
+    var btn = document.querySelector(".about__more-btn");
+    var box = document.getElementById("about-more");
+    if (!btn || !box) return;
+    var lbl = btn.querySelector(".about__more-lbl");
+    function sync() {
+      var open = btn.getAttribute("aria-expanded") === "true";
+      var ar = document.documentElement.getAttribute("lang") === "ar";
+      if (lbl) lbl.textContent = open ? (ar ? "أقل" : "Less") : (ar ? "المزيد" : "More");
+      btn.setAttribute("aria-label", open ? (ar ? "إخفاء النص الكامل" : "Show less about Shahd") : (ar ? "اقرأ المزيد عن شهد" : "Read more about Shahd"));
+    }
+    btn.addEventListener("click", function () {
+      var open = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-expanded", open ? "false" : "true");
+      box.hidden = open;
+      sync();
+      if (!open && !reduce) {
+        box.style.opacity = "0";
+        requestAnimationFrame(function () { box.style.transition = "opacity .28s ease"; box.style.opacity = "1"; });
+      }
+    });
+    document.addEventListener("portfolio:language", sync);
+    sync();
+  })();
+})();
+
+/* ---------- certificate lightbox ---------- */
+(function () {
+  var box = document.getElementById("lbx");
+  if (!box) return;
+  var img = box.querySelector(".lbx__img");
+  var closeBtn = box.querySelector(".lbx__close");
+  var opener = null;
+  function open(btn) {
+    var full = btn.getAttribute("data-full");
+    if (!full) return;
+    opener = btn;
+    img.src = full;
+    img.alt = btn.getAttribute("aria-label") ? btn.getAttribute("aria-label").replace("View the ","").replace(" full size","") : "Certificate";
+    box.hidden = false;
+    document.body.classList.add("lbx-open");
+    closeBtn.focus();
+  }
+  function close() {
+    if (box.hidden) return;
+    box.hidden = true;
+    img.removeAttribute("src");
+    document.body.classList.remove("lbx-open");
+    if (opener && opener.focus) opener.focus();
+    opener = null;
+  }
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest && e.target.closest(".crt__view, .crt__scan");
+    if (btn) { e.preventDefault(); open(btn); return; }
+    if (!box.hidden && (e.target === box || e.target === closeBtn || closeBtn.contains(e.target))) close();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !box.hidden) close();
+  });
 })();

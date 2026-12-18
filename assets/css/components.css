@@ -36,9 +36,10 @@
 .tl__num{font-family:var(--serif);font-size:clamp(38px,4.6vw,60px);line-height:.9;color:var(--crimson);font-variant-numeric:tabular-nums}
 .tl__body h3{font-family:var(--disp);font-weight:800;font-size:clamp(17px,1.7vw,22px);line-height:1.1;text-transform:uppercase;letter-spacing:-.005em;margin-bottom:6px}
 .tl__body p{color:var(--ink-72);font-size:14px;max-width:62ch}
-.tl__item--dim{opacity:.45}
-.tl__item--dim .tl__num{color:rgba(192,0,44,.55)}
+.tl__item--dim{opacity:1}
+.tl__item--dim .tl__num{color:#9A6A5E}
 .tl__item--dim .tl__dot{background:rgba(192,0,44,.4);box-shadow:none}
+.tl__item--dim .tl__body p{color:#B0A29C}
 
 /* ---------- services ---------- */
 .svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}

@@ -7,7 +7,7 @@
 
 @font-face{
   font-family:"Anton";
-  src:url("../fonts/anton.ttf") format("truetype");
+  src:url("../fonts/anton-latin.woff2") format("woff2");
   font-weight:400;font-style:normal;font-display:swap;
 }
 
@@ -130,8 +130,8 @@ html[data-theme="dark"] .assist__chips button{background:rgba(255,255,255,.06);c
 html[dir="rtl"] .progress{transform-origin:100% 50%}
 .hero__figure{will-change:transform;transform:translateX(-50%) translateY(var(--py,0px))}
 @media (max-width:899px){.hero__figure{transform:none}}
-.h2,.card-h,.cta__title{clip-path:inset(0 0 110% 0);transition:clip-path .5s var(--ease-out)}
-.h2.is-wipe,.card-h.is-wipe,.cta__title.is-wipe{clip-path:inset(0 0 0 0)}
+.h2,.card-h,.cta__title{clip-path:inset(-46% 0 110% 0);transition:clip-path .5s var(--ease-out)}
+.h2.is-wipe,.card-h.is-wipe,.cta__title.is-wipe{clip-path:inset(-46% 0 -46% 0)}
 @media (prefers-reduced-motion:reduce){
   .h2,.card-h,.cta__title{clip-path:none!important;transition:none}
   .hero__figure{transform:translateX(-50%)!important}
@@ -451,3 +451,25 @@ html[dir="rtl"] .progress{transform-origin:100% 50%}
 
 /* About: the same photo treatment as the hero, so her head has no cut edge in the circle */
 .about__photo img{object-position:30% 26%}
+
+/* ---------- hero name: two-script mark (Latin settles into Arabic) ---------- */
+.hero__name{position:relative;display:block}
+.hn{display:block}
+.hn--lat{font-family:"Bodoni","Times New Roman",serif;letter-spacing:-.035em;transition:opacity .52s var(--ease-out),transform .52s var(--ease-out),filter .52s var(--ease-out)}
+.hn--ar{position:absolute;left:0;right:0;top:50%;font-family:"Amiri",serif;font-weight:700;font-size:.9em;line-height:1;letter-spacing:0;text-align:center;opacity:0;transform:translateY(calc(-50% + 12px));filter:blur(10px);transition:opacity .52s var(--ease-out),transform .52s var(--ease-out),filter .52s var(--ease-out);pointer-events:none}
+.hero__name[data-script="ar"] .hn--lat{opacity:0;transform:translateY(-12px);filter:blur(10px)}
+.hero__name[data-script="ar"] .hn--ar{opacity:1;transform:translateY(-50%);filter:none}
+html[dir="rtl"] .hn--ar{text-align:center}
+@media (max-width:899px){ .hn--ar{font-size:.94em} }
+@media (prefers-reduced-motion: reduce){ .hn--lat,.hn--ar{transition:none} }
+
+/* ---------- About: arch frame + a small portrait card that rises on scroll ---------- */
+.about__photo{aspect-ratio:.86!important;max-width:340px!important;border-radius:50% 50% 0 0/34% 34% 0 0!important;overflow:visible!important;box-shadow:none!important}
+.about__photo::after{inset:0;border-radius:50% 50% 0 0/34% 34% 0 0!important;box-shadow:inset 0 -40px 80px rgba(20,1,0,.12)!important}
+.about__photo .about__main{position:relative;z-index:2;width:100%;height:100%;object-fit:cover;object-position:30% 20%;border-radius:inherit;filter:saturate(.96) contrast(1.02)}
+@media (max-width:899px){
+}
+@media (max-width:380px){
+}
+@media (prefers-reduced-motion: reduce){
+}
