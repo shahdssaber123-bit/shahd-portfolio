@@ -54,6 +54,9 @@
     }
   }
   watch(revealEls.concat(sheads));
+  /* cards are re-built on language switch and on column change; expose the
+     same observer so re-rendered cards reveal instead of staying at opacity 0 */
+  window.__watchReveals = watch;
 
   /* ---------- counters: final value only, never mid-animation ---------- */
   /* the live-demo number is derived from the project data, never typed in */

@@ -53,7 +53,6 @@ window.PROJECTS = [
     shot: "assets/img/projects/card-tripfit.webp",
     url: "https://shahdssaber123-bit.github.io/shahd-portfolio/tripfit/"
   },
-,
   {
     name: "Waste to Value",
     nameAr: "Waste to Value",
@@ -68,6 +67,21 @@ window.PROJECTS = [
     stack: ["PHP", "MySQL", "HTML & CSS"],
     shot: "assets/img/projects/card-waste.webp",
     url: "https://shahdssaber123-bit.github.io/shahd-portfolio/wastetovalue/"
+  },
+  {
+    name: "Tafseelk",
+    nameAr: "تفصيلك",
+    domain: "Online store",
+    domainAr: "متجر إلكتروني",
+    problem: "Buying clothes online in Egypt means jumping between Instagram pages, WhatsApp and a workshop's phone number, and still not knowing what will arrive or whether it comes in your size.",
+    problemAr: "شراء الهدوم أونلاين في مصر معناه تنقّل بين صفحات إنستجرام وواتساب وتليفون الورشة، وفي الآخر ما تعرفش هيوصلك إيه ولا إذا كان فيه مقاسك.",
+    built: "A full store, not a catalogue page: more than 250 styles across men, women, kids, bags and accessories, Arabic and English, real fabric notes and sizes on every piece, a wishlist, a cart and a checkout with cash on delivery, order tracking, and an admin dashboard that runs the catalogue, the orders and the offers.",
+    builtAr: "متجر كامل مش صفحة كتالوج: أكتر من 250 موديل رجالي ونسائي وأطفال وشنط وإكسسوارات، بالعربي والإنجليزي، وخامات ومقاسات حقيقية على كل قطعة، ومفضلة وسلة ودفع عند الاستلام، وتتبع للطلب، ولوحة تحكم بتدير الكتالوج والطلبات والعروض.",
+    outcome: "One catalogue and one checkout for the whole shop, delivery to all 27 governorates, and the shop runs its day from a dashboard instead of a WhatsApp thread.",
+    outcomeAr: "كتالوج واحد وتشيك أوت واحد للمحل كله، وشحن لكل الـ27 محافظة، والمحل بيدير يومه من لوحة تحكم بدل محادثة واتساب.",
+    stack: ["PHP", "MySQL", "HTML & CSS", "JavaScript"],
+    shot: "assets/img/projects/card-tafseelk.webp",
+    url: "https://shahdssaber123-bit.github.io/tafseelk/"
   },
 
 ];

@@ -260,6 +260,11 @@
     var frag = document.createDocumentFragment();
     live.forEach(function (p, i) { frag.appendChild(build(p, i, l)); });
     grid.appendChild(frag);
+    /* freshly built cards were never seen by the reveal observer: hand them
+       over, otherwise a language switch leaves the whole grid invisible */
+    var fresh = Array.prototype.slice.call(grid.querySelectorAll("[data-reveal]"));
+    if (window.__watchReveals) window.__watchReveals(fresh);
+    else fresh.forEach(function (n) { n.classList.add("is-in"); });
     if (window.ScrollTrigger) ScrollTrigger.refresh();
   }
 
