@@ -18,7 +18,7 @@ window.PROJECTS = [
     outcome: "Every role signs into the same system: a parent sees attendance and payment status without calling the centre, and the teacher runs the day from one dashboard.",
     outcomeAr: "كل دور بيدخل نفس النظام: ولي الأمر يشوف الحضور وحالة الدفع من غير ما يتصل بالمركز، والمعلّم يدير يومه من لوحة واحدة.",
     stack: ["Laravel", "MySQL", "JavaScript"],
-    shot: "assets/img/projects/gigz.jpg",
+    shot: "assets/img/projects/card-gigz.webp",
     shotFull: "assets/img/projects/gigz-full.jpg",
     url: "https://shahdssaber123-bit.github.io/shahd-portfolio/gigz/"
   },
@@ -34,9 +34,8 @@ window.PROJECTS = [
     outcome: "Sign in and the distributor's whole day is there, from a quotation to a collected invoice.",
     outcomeAr: "تدخل تلاقي يوم الموزّع كامل، من عرض السعر للفاتورة المحصّلة.",
     stack: ["Laravel", "MySQL", "JavaScript"],
-    shot: "assets/img/projects/live-smallpro-768.webp",
+    shot: "assets/img/projects/card-smallpro.webp",
     shotFull: "assets/img/projects/smallpro-full.jpg",
-    responsive: "assets/img/projects/live-smallpro",
     url: "https://shahdssaber123-bit.github.io/shahd-portfolio/smallpro/"
   },
   {
@@ -51,25 +50,10 @@ window.PROJECTS = [
     outcome: "One search, a side-by-side comparison and a booking, instead of a dozen tabs.",
     outcomeAr: "بحث واحد ومقارنة جنب بعض وحجز، بدل عشر تابات.",
     stack: ["React", "JavaScript"],
-    shot: "assets/img/projects/live-tripfit-768.webp",
-    responsive: "assets/img/projects/live-tripfit",
+    shot: "assets/img/projects/card-tripfit.webp",
     url: "https://shahdssaber123-bit.github.io/shahd-portfolio/tripfit/"
   },
-  {
-    name: "Tafseelk",
-    nameAr: "تفصيلك",
-    domain: "Clothing store",
-    domainAr: "متجر ملابس",
-    problem: "Small clothing brands sell through DMs and lose orders in the thread.",
-    problemAr: "براندات الملابس الصغيرة بتبيع في الرسايل والطلبات بتضيع في المحادثة.",
-    built: "A Laravel storefront with a catalogue, sizes and variants, a cart, and checkout with recorded orders.",
-    builtAr: "متجر بـ Laravel: كتالوج ومقاسات وألوان، وسلة، ودفع مع تسجيل للطلبات.",
-    outcome: "A customer browses, picks a size and orders without a conversation, and the owner sees every order in one place.",
-    outcomeAr: "العميل يتفرّج ويختار مقاسه ويطلب من غير محادثة، وصاحب المتجر يشوف كل الطلبات في مكان واحد.",
-    stack: ["Laravel", "MySQL", "JavaScript"],
-    shot: "assets/img/projects/tafseelk.jpg",
-    url: ""
-  },
+,
   {
     name: "Waste to Value",
     nameAr: "Waste to Value",
@@ -82,8 +66,7 @@ window.PROJECTS = [
     outcome: "A household lists what it has, a collector claims the pickup, and the material reaches a workshop.",
     outcomeAr: "الأسرة تعرض اللي عندها، والجمّاع يستلم الطلب، والمادة توصل ورشة.",
     stack: ["PHP", "MySQL", "HTML & CSS"],
-    shot: "assets/img/projects/live-waste-768.webp",
-    responsive: "assets/img/projects/live-waste",
+    shot: "assets/img/projects/card-waste.webp",
     url: "https://shahdssaber123-bit.github.io/shahd-portfolio/wastetovalue/"
   },
   {
@@ -98,7 +81,7 @@ window.PROJECTS = [
     outcome: "Reception books against real availability, and the dentist opens the patient's history in the chair.",
     outcomeAr: "الاستقبال يحجز على المتاح فعلًا، والدكتور يفتح تاريخ المريض وهو على الكرسي.",
     stack: ["PHP", "MySQL", "JavaScript"],
-    shot: "assets/img/projects/dental.jpg",
+    shot: "assets/img/projects/card-dental.webp",
     url: ""
   },
   {
@@ -113,7 +96,7 @@ window.PROJECTS = [
     outcome: "An order taken at the table reaches the kitchen once, with the table attached.",
     outcomeAr: "الطلب اللي بيتاخد على الطاولة يوصل المطبخ مرة واحدة، ومربوط برقم الطاولة.",
     stack: ["PHP", "MySQL", "JavaScript"],
-    shot: "assets/img/projects/restaurant.jpg",
+    shot: "assets/img/projects/card-restaurant.webp",
     url: ""
   },
 ];
