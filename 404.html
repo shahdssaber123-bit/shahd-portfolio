@@ -14,7 +14,7 @@
         var b = document.createElement('base');
         b.href = base + '/';
         document.head.appendChild(b);
-        fetch(base + '/index.html')
+        fetch(base + '/index.html?t=' + Date.now(), { cache: 'no-store' })
           .then(function (r) { return r.text(); })
           .then(function (html) {
             var doc = new DOMParser().parseFromString(html, 'text/html');
