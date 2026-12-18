@@ -5,6 +5,48 @@
 const okDate = (v) => (v && !Number.isNaN(new Date(v).getTime()) ? v : null);
 const ROLE_AR = { student: 'طالب', teacher: 'مدرس', parent: 'ولي أمر', admin: 'إدارة' };
 
+/* ---------------- أدوات نصية: جمع عربي سليم + عزل المعادلات ---------------- */
+function arCount(n, forms) {
+  const v = Math.abs(Number(n) || 0) % 100;
+  if (v === 1) return forms[0];
+  if (v === 2) return forms[1];
+  if (v >= 3 && v <= 10) return forms[2];
+  return forms[3];
+}
+const CNT = {
+  q: ['سؤال واحد', 'سؤالان', 'أسئلة', 'سؤالًا'],
+  pts: ['درجة واحدة', 'درجتان', 'درجات', 'درجة'],
+  min: ['دقيقة واحدة', 'دقيقتان', 'دقائق', 'دقيقة'],
+  stu: ['طالب واحد', 'طالبان', 'طلاب', 'طالبًا'],
+};
+function nQ(n) { const v = Math.abs(Number(n) || 0) % 100; return (v === 1 || v === 2) ? arCount(n, CNT.q) : `${n} ${arCount(n, CNT.q)}`; }
+function nPts(n) { const v = Math.abs(Number(n) || 0) % 100; return (v === 1 || v === 2) ? arCount(n, CNT.pts) : `${n} ${arCount(n, CNT.pts)}`; }
+function nMin(n) { const v = Math.abs(Number(n) || 0) % 100; return (v === 1 || v === 2) ? arCount(n, CNT.min) : `${n} ${arCount(n, CNT.min)}`; }
+function nStu(n) { const v = Math.abs(Number(n) || 0) % 100; return (v === 1 || v === 2) ? arCount(n, CNT.stu) : `${n} ${arCount(n, CNT.stu)}`; }
+
+/* كل معادلة أو رمز لاتيني بيتعزل عن اتجاه الصفحة، فمستحيل يتقلب ترتيبه */
+const MATH_CH = /[A-Za-z0-9+\-*/=^().,<>≤≥√×÷·:%²³⁴⁰¹⁵⁶⁷⁸⁹_]/;
+const MATH_CORE = /[A-Za-z0-9²³⁴⁰¹⁵⁶⁷⁸⁹]/;
+function mt(text) {
+  const s = String(text == null ? '' : text);
+  let out = '', buf = '';
+  const flush = () => {
+    if (!buf) return;
+    const core = buf.trim();
+    const lead = buf.slice(0, buf.length - buf.trimStart().length);
+    const trail = buf.slice(buf.trimEnd().length);
+    if (core && MATH_CORE.test(core)) out += esc(lead) + `<span class="ltr-run" dir="ltr">${esc(core)}</span>` + esc(trail);
+    else out += esc(buf);
+    buf = '';
+  };
+  for (const ch of s) {
+    if (MATH_CH.test(ch) || (ch === ' ' && buf)) buf += ch;
+    else { flush(); out += esc(ch); }
+  }
+  flush();
+  return out;
+}
+
 /* ---------------- الرئيسية (طالب) ---------------- */
 async function viewHome3() {
   const [d, ex, ann, cat] = await Promise.all([
@@ -100,8 +142,8 @@ async function viewHome3() {
     <div class="card today">
       <h3>النهاردة عندك</h3>
       ${next ? `<div class="today-item"><span class="today-dot"></span><div><b>${esc(next.title || next.courseTitle || 'حصة مباشرة')}</b><small>${esc(fmtTime(next.startsAt))} • ${esc(next.teacher || '')}</small></div></div>` : ''}
-      ${openExam ? `<div class="today-item"><span class="today-dot" style="background:var(--orange)"></span><div><b>${esc(openExam.title)}</b><small>${openExam.state === 'open' ? 'متاح الآن' : 'يفتح ' + esc(fmtDateTime(openExam.startsAt))} • ${openExam.questions} سؤال</small></div></div>` : ''}
-      ${(d.planner || []).slice(0, 3).map((t) => `<div class="today-item"><span class="today-dot" style="background:${t.done ? 'var(--green)' : 'var(--line)'}"></span><div><b style="${t.done ? 'text-decoration:line-through;opacity:.6' : ''}">${esc(t.title)}</b><small>${esc(t.subject || '')} • ${t.minutes} دقيقة</small></div></div>`).join('')}
+      ${openExam ? `<div class="today-item"><span class="today-dot" style="background:var(--orange)"></span><div><b>${esc(openExam.title)}</b><small>${openExam.state === 'open' ? 'متاح الآن' : 'يفتح ' + esc(fmtDateTime(openExam.startsAt))} • ${nQ(openExam.questions)}</small></div></div>` : ''}
+      ${(d.planner || []).slice(0, 3).map((t) => `<div class="today-item"><span class="today-dot" style="background:${t.done ? 'var(--green)' : 'var(--line)'}"></span><div><b style="${t.done ? 'text-decoration:line-through;opacity:.6' : ''}">${esc(t.title)}</b><small>${esc(t.subject || '')} • ${nMin(t.minutes)}</small></div></div>`).join('')}
       ${!next && !openExam && !(d.planner || []).length ? `<div class="empty">${icon('check')} يومك فاضي — حدد مهمة من الخطة</div>` : ''}
     </div>
 
@@ -193,15 +235,15 @@ async function viewExams() {
       <div class="exam-card">
         <div class="ec-head">
           <div class="ec-title">
-            <h3>${esc(e.title)}</h3>
+            <h3>${mt(e.title)}</h3>
             <div class="ec-sub">${esc(e.subject || '')}${e.teacher ? ' · ' + esc(e.teacher) : ''}</div>
           </div>
           ${examStatePill(e)}
         </div>
         <div class="ec-chips">
-          <span>${icon('clipboard')} ${e.questions} سؤال</span>
-          <span>${icon('target')} ${e.totalPoints} درجة</span>
-          <span>${icon('clock')} ${e.durationMin} دقيقة</span>
+          <span>${icon('clipboard')} ${nQ(e.questions)}</span>
+          <span>${icon('target')} ${nPts(e.totalPoints)}</span>
+          <span>${icon('clock')} ${nMin(e.durationMin)}</span>
         </div>
         <div class="ec-foot">
           <span class="ec-date">${icon('calendar')} ${esc(okDate(e.startsAt) ? fmtDateTime(e.startsAt) : 'لم يحدد')}</span>
@@ -217,21 +259,25 @@ async function viewExam(id) {
   const done = !!d.attempt;
   return `
   <div class="sec">
-    <div class="sec-head"><h2>${esc(e.title)}</h2><a href="#/exams">رجوع للامتحانات</a></div>
+    <div class="sec-head"><h2>${mt(e.title)}</h2><a href="#/exams">رجوع للامتحانات</a></div>
     <div class="card" style="padding:18px;display:flex;gap:16px;flex-wrap:wrap;align-items:center">
       <div style="flex:1;min-width:220px">
         <div class="exam-meta" style="margin-bottom:8px">
-          <span>${esc(e.subject || '')}</span><span>${esc(e.teacher || '')}</span>
-          <span>${e.questions} سؤال</span><span>${e.durationMin} دقيقة</span><span>${e.totalPoints} درجة</span>
+          ${e.subject ? `<span>${esc(e.subject)}</span>` : ''}${e.teacher ? `<span>${esc(e.teacher)}</span>` : ''}
+          <span>${nQ(e.questions)}</span><span>${nMin(e.durationMin)}</span><span>${nPts(e.totalPoints)}</span>
         </div>
-        <p style="font-size:12.5px;color:var(--muted);line-height:1.8">${esc(e.instructions || '')}</p>
+        <p style="font-size:12.5px;color:var(--muted);line-height:1.8">${mt(e.instructions || '')}</p>
       </div>
       ${done ? `<div style="text-align:center"><b style="font-size:26px;color:var(--blue)">${d.attempt.score}/${d.attempt.total}</b><div style="font-size:11px;color:var(--muted)">نتيجتك</div></div>` : examStatePill(e)}
     </div>
     <form data-form="exam-submit" data-exam="${e.id}">
       ${d.questions.map((q) => `
         <div class="q-block">
-          <p>${q.n}. ${esc(q.question)} <span style="color:var(--muted);font-weight:400;font-size:11px">(${q.points} درجة)</span></p>
+          <div class="q-head">
+            <span class="q-n">${q.n}.</span>
+            <p class="q-text">${mt(q.question)}</p>
+            <span class="q-pts">${nPts(q.points)}</span>
+          </div>
           ${q.choices.map((c, i) => {
             let cls = '';
             if (done) {
@@ -240,7 +286,7 @@ async function viewExam(id) {
             }
             return `<label class="q-choice ${cls}" style="direction:rtl;display:block;position:relative;padding:11px 46px 11px 16px;border:1px solid #e6e4db;border-radius:12px;margin:0 0 8px;font-size:12.5px;line-height:1.6;cursor:pointer">
               <input type="radio" name="q${q.n}" value="${i}" ${done ? 'disabled' : ''} ${q.mine === i ? 'checked' : ''} style="position:absolute;top:50%;right:16px;transform:translateY(-50%);width:16px;height:16px;margin:0;accent-color:#16765a">
-              ${esc(c)}
+              ${mt(c)}
             </label>`;
           }).join('')}
         </div>`).join('')}
@@ -264,17 +310,17 @@ async function viewTeacherExams() {
       <div class="exam-card">
         <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start">
           <div>
-            <h3>${esc(e.title)}</h3>
+            <h3>${mt(e.title)}</h3>
             <div class="exam-meta">
-              <span>${esc(e.subject || '')}</span><span>${esc(e.grade || 'كل الصفوف')}</span>
-              <span>${e.questions} سؤال</span><span>${e.durationMin} دقيقة</span>
+              ${e.subject ? `<span>${esc(e.subject)}</span>` : ''}<span>${esc(e.grade || 'كل الصفوف')}</span>
+              <span>${nQ(e.questions)}</span><span>${nMin(e.durationMin)}</span>
             </div>
           </div>
-          <span class="exam-state open">${e.targets} طالب</span>
+          <span class="exam-state open">${nStu(e.targets)}</span>
         </div>
         <div style="display:flex;gap:18px;font-size:12px;color:var(--muted)">
-          <span>سلّموا: <b style="color:var(--ink)">${e.attempts}</b></span>
-          <span>متوسط: <b style="color:var(--blue)">${e.avg}%</b></span>
+          <span>سلّموا: <b class="num">${e.attempts}</b></span>
+          <span>متوسط: <b class="num">${e.avg}%</b></span>
           <span>${esc(okDate(e.startsAt) ? fmtDateTime(e.startsAt) : 'لم يحدد')}</span>
         </div>
       </div>`).join('') || `<div class="card empty">${icon('clipboard')} لسه معملتش امتحان — اضغط «امتحان جديد»</div>`}
@@ -342,7 +388,7 @@ function newExamModal(d) {
         },
       });
       closeModal();
-      toast(`تم نشر الامتحان لـ ${r.targets} طالب ✅`, 'ok');
+      toast(`تم نشر الامتحان لـ ${nStu(r.targets)}`, 'ok');
       render();
     } catch (err) { toast(err.message, 'err'); }
   });
@@ -456,7 +502,7 @@ document.addEventListener('click', async (e) => {
       try {
         const r = await api('/api/link/redeem', { method: 'POST', body: { code: ev.target.code.value } });
         closeModal();
-        toast(`تم ربط ${r.student.name} ✅`, 'ok');
+        toast(`تم ربط ${r.student.name}`, 'ok');
         render();
       } catch (err) { toast(err.message, 'err'); }
     });
@@ -499,7 +545,7 @@ document.addEventListener('submit', async (e) => {
     });
     try {
       const r = await api(`/api/exams/${id}/submit`, { method: 'POST', body: { answers } });
-      toast(`نتيجتك ${r.score} من ${r.total} ✅`, 'ok');
+      toast(`نتيجتك ${r.score} من ${r.total}`, 'ok');
       render();
     } catch (err) { toast(err.message, 'err'); }
   }
@@ -752,7 +798,7 @@ document.addEventListener('click', async (e) => {
   btn.disabled = true;
   try {
     await api(`/api/courses/${btn.dataset.course}/enroll`, { method: 'POST', body: {} });
-    toast('تم تسجيلك في الكورس ✅', 'ok');
+    toast('تم تسجيلك في الكورس', 'ok');
     render();
   } catch (err) { btn.disabled = false; toast(err.message, 'err'); }
 });
@@ -951,23 +997,23 @@ document.addEventListener('submit', async (e) => {
       const r = await api('/api/manage/assignments', { method: 'POST', body: {
         courseId: Number(f.courseId.value), title: f.title.value, description: f.description.value,
         points: Number(f.points.value), dueInDays: Number(f.dueInDays.value) } });
-      toast(`تم نشر الواجب لـ ${r.students} طالب ✅`, 'ok');
+      toast(`تم نشر الواجب لـ ${r.students} طالب`, 'ok');
     }
     if (kind === 'ann-new') {
       await api('/api/announcements', { method: 'POST', body: { title: f.title.value, body: f.body.value } });
-      toast('تم نشر الإعلان ✅', 'ok');
+      toast('تم نشر الإعلان', 'ok');
     }
     if (kind === 'teacher-new') {
       const r = await api('/api/admin/teachers', { method: 'POST', body: {
         name: f.name.value, email: f.email.value, password: f.password.value,
         subjectId: Number(f.subjectId.value), headline: f.headline.value } });
-      toast(`تمت إضافة ${r.name} ✅`, 'ok');
+      toast(`تمت إضافة ${r.name}`, 'ok');
     }
     if (kind === 'user-new') {
       const r = await api('/api/admin/users', { method: 'POST', body: {
         name: f.name.value, email: f.email.value, password: f.password.value,
         role: f.role.value, grade: f.grade.value } });
-      toast(`تم إنشاء حساب ${r.name} ✅`, 'ok');
+      toast(`تم إنشاء حساب ${r.name}`, 'ok');
     }
     render();
   } catch (err) { toast(err.message, 'err'); }

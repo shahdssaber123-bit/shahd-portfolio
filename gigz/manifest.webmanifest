@@ -1,13 +1,13 @@
 {
   "name": "GigZ — منصة التعليم",
   "short_name": "GigZ",
-  "start_url": "/app",
+  "start_url": "index.html",
   "display": "standalone",
   "background_color": "#F7F8FA",
-  "theme_color": "#4338CA",
+  "theme_color": "#0F6B4F",
   "lang": "ar",
   "dir": "rtl",
   "icons": [
-    { "src": "/img/logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+    { "src": "img/logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
   ]
 }

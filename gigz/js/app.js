@@ -33,7 +33,10 @@ window.avatarFor = function (id, role) {
   return 'img/p/' + String((h % 10) + 1).padStart(2, '0') + '.jpg';
 };
 
+const TOAST_EMOJI = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{1F3FB}-\u{1F3FF}\u{2049}\u{203C}]/gu;
 function toast(msg, type = '') {
+  /* خط Cairo مفيهوش glyph للإيموجي، فبيطلع مربع فاضي — بنشيله ونحط أيقونة SVG */
+  msg = String(msg == null ? '' : msg).replace(TOAST_EMOJI, '').replace(/\s{2,}/g, ' ').trim();
   if (window.sfx) {
     let s = 'ok';
     if (type === 'err' || type === 'error' || /خطأ|فشل|مش متاح|ممنوع/.test(msg)) s = 'err';
@@ -44,7 +47,7 @@ function toast(msg, type = '') {
   const wrap = $('#toasts');
   const el = document.createElement('div');
   el.className = 'toast ' + type;
-  el.textContent = msg;
+  el.innerHTML = `${icon(type === 'err' || type === 'error' ? 'x' : 'check')}<span>${esc(msg)}</span>`;
   wrap.appendChild(el);
   setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity .3s'; }, 2600);
   setTimeout(() => el.remove(), 3000);
@@ -268,7 +271,7 @@ async function viewDashboard() {
   const assistant = `<div class="card assistant">
     <img class="bot" src="img/bot.svg" alt="">
     <h3>مساعدك الذكي</h3>
-    <div class="hello">مرحبا ${esc(first)} 👋 كيف أساعدك اليوم؟</div>
+    <div class="hello">مرحبا ${esc(first)} كيف أساعدك اليوم؟</div>
     <ul>
       <li><button data-action="assistant" data-msg="اشرحلي درس صعب">${icon('bulb')} شرح درس صعب</button></li>
       <li><button data-action="assistant" data-msg="اعمللي اختبار في الفيزياء">${icon('clipboard')} إنشاء اختبار</button></li>
@@ -313,7 +316,7 @@ async function viewDashboard() {
         </div>`).join('') || '<div class="row"><span>لسه مفيش درجات</span></div>'}
       </div>
     </div>
-    <div class="level-banner">${icon('sparkles')} أداء رائع يا بطل! 🎉</div>
+    <div class="level-banner">${icon('sparkles')} أداء رائع يا بطل!</div>
   </div>`;
 
   const parent = `<div class="card parent-card">
@@ -698,7 +701,7 @@ function openAssistant(seed) {
     return el;
   };
 
-  add('bot', 'أنا شعلة 👋 اسألني: «كورسات رياضيات بكام؟» أو «امتحاناتي الجاية إيه؟» أو «درجاتي».');
+  add('bot', 'أنا شعلة اسألني: «كورسات رياضيات بكام؟» أو «امتحاناتي الجاية إيه؟» أو «درجاتي».');
 
   async function send(text) {
     if (!text.trim()) return;
@@ -746,7 +749,7 @@ function bindQuiz(root, quiz) {
       if (window.sfx) window.sfx(i === quiz.answerIndex ? 'ok' : 'err');
       const exp = $('.quiz-exp', root);
       exp.style.display = 'block';
-      exp.textContent = (i === quiz.answerIndex ? 'إجابة صحيحة ✅ ' : 'الإجابة الصح: ' + quiz.choices[quiz.answerIndex] + ' — ') + quiz.explanation;
+      exp.textContent = (i === quiz.answerIndex ? 'إجابة صحيحة ' : 'الإجابة الصح: ' + quiz.choices[quiz.answerIndex] + ' — ') + quiz.explanation;
     });
   });
 }
@@ -771,7 +774,7 @@ const ACTIONS = {
 
   async enroll(el) {
     await api(`/api/courses/${el.dataset.id}/enroll`, { method: 'POST' });
-    toast('تم تسجيلك في الكورس ✅', 'ok');
+    toast('تم تسجيلك في الكورس', 'ok');
     render();
   },
 
@@ -792,7 +795,7 @@ const ACTIONS = {
       e.preventDefault();
       await api(`/api/assignments/${id}/submit`, { method: 'POST', body: { content: e.target.content.value } });
       closeModal();
-      toast('تم تسليم الواجب ✅', 'ok');
+      toast('تم تسليم الواجب', 'ok');
       render();
     });
   },
@@ -810,7 +813,7 @@ const ACTIONS = {
     wrap.querySelector('#confirmSub').addEventListener('click', async () => {
       await api(`/api/plans/${el.dataset.id}/subscribe`, { method: 'POST' });
       closeModal();
-      toast('تم تفعيل الاشتراك 🎉', 'ok');
+      toast('تم تفعيل الاشتراك', 'ok');
     });
   },
 
@@ -897,7 +900,7 @@ const ACTIONS = {
         level: f.level.value, lessons: Number(f.lessons.value), description: f.description.value,
       } });
       closeModal();
-      toast('تم إنشاء الكورس ✅', 'ok');
+      toast('تم إنشاء الكورس', 'ok');
       render();
     });
   },
@@ -934,7 +937,7 @@ document.addEventListener('submit', async (e) => {
     const d = await api('/api/me', { method: 'PATCH', body: {
       name: form.name.value, phone: form.phone.value, stage: form.stage.value, grade: form.grade.value,
     } }).catch((err) => { toast(err.message, 'err'); return null; });
-    if (d) { state.user = d.user; paintUser(); toast('تم حفظ البيانات ✅', 'ok'); }
+    if (d) { state.user = d.user; paintUser(); toast('تم حفظ البيانات', 'ok'); }
     return;
   }
   if (kind === 'password') {
@@ -942,7 +945,7 @@ document.addEventListener('submit', async (e) => {
     try {
       await api('/api/me/password', { method: 'POST', body: { current: form.current.value, next: form.next.value } });
       form.reset();
-      toast('تم تحديث كلمة المرور ✅', 'ok');
+      toast('تم تحديث كلمة المرور', 'ok');
     } catch (err) { toast(err.message, 'err'); }
   }
 });
@@ -1564,7 +1567,7 @@ ACTIONS['grade-sub'] = async (el) => {
   wrap.querySelector('form').addEventListener('submit', async (e) => {
     e.preventDefault();
     await api(`/api/submissions/${id}`, { method: 'PATCH', body: { score: Number(e.target.score.value), feedback: e.target.feedback.value } });
-    closeModal(); toast('تم حفظ الدرجة ✅', 'ok'); render();
+    closeModal(); toast('تم حفظ الدرجة', 'ok'); render();
   });
 };
 
@@ -1599,7 +1602,7 @@ ACTIONS['add-task'] = async () => {
     e.preventDefault();
     const f = e.target;
     await api('/api/planner', { method: 'POST', body: { title: f.title.value, subject: f.subject.value, day: f.day.value, minutes: Number(f.minutes.value) } });
-    closeModal(); toast('تمت إضافة المهمة ✅', 'ok'); render();
+    closeModal(); toast('تمت إضافة المهمة', 'ok'); render();
   });
 };
 

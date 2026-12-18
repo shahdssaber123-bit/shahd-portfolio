@@ -12,7 +12,7 @@
   // لو داخل بالفعل → الداشبورد
   fetch('/api/me', { credentials: 'same-origin' })
     .then((r) => r.json())
-    .then((d) => { if (d.user) location.replace('/app'); })
+    .then((d) => { if (d.user) location.replace('app.html'); })
     .catch(() => {});
 
   document.querySelectorAll('.auth-tabs button').forEach((b) => {
@@ -21,7 +21,7 @@
       document.querySelectorAll('.auth-tabs button').forEach((x) => x.classList.toggle('active', x === b));
       const reg = mode === 'register';
       title.textContent = reg ? 'حساب جديد' : 'تسجيل الدخول';
-      sub.textContent = reg ? 'اعمل حسابك في دقيقة وابدأ التعلم' : 'أهلًا بيك تاني في GigZ 👋';
+      sub.textContent = reg ? 'اعمل حسابك في دقيقة وابدأ التعلم' : 'أهلًا بيك تاني في GigZ';
       btn.textContent = reg ? 'إنشاء الحساب' : 'دخول';
       nameField.style.display = reg ? 'flex' : 'none';
       roleField.style.display = reg ? 'flex' : 'none';
@@ -56,7 +56,7 @@
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || 'حصل خطأ، جرّب تاني');
-      location.replace('/app');
+      location.replace('app.html');
     } catch (err) {
       showError(err.message);
       btn.disabled = false;

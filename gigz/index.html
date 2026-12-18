@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
+<script src="js/demo-api.js"></script>
+<script src="js/demo-exams.js"></script>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,7 +13,7 @@
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/v3.css">
 <link rel="stylesheet" href="css/v5.css">
-<link rel="stylesheet" href="css/landing-v9.css?v=1">
+<link rel="stylesheet" href="css/landing-v9.css?v=2">
 </head>
 <body class="lp">
 
@@ -27,7 +29,23 @@
       <a href="#start">ابدأ الآن</a>
     </nav>
     <a class="lp-cta" href="#start">دخول / حساب جديد</a>
+    <button class="lp-burger" id="lpBurger" aria-label="القائمة" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
   </header>
+  <div class="lp-drawer" id="lpDrawer" hidden>
+    <div class="lp-drawer-head">
+      <span class="lp-brand"><img src="img/logo.svg" alt="" width="30" height="30"><span class="lp-word">Gig<b>Z</b></span></span>
+      <button class="lp-drawer-close" id="lpDrawerClose" aria-label="اقفل القائمة">×</button>
+    </div>
+    <a href="#why">ليه GigZ</a>
+    <a href="#features">المزايا</a>
+    <a href="#roles">لكل الأدوار</a>
+    <a href="#start">ابدأ الآن</a>
+    <a class="lp-drawer-cta" href="#start">دخول / حساب جديد</a>
+    <p class="lp-drawer-note">حساب واحد للطالب والمدرس وولي الأمر — من الموبايل على طول، ومن غير أي تحميل.</p>
+    <p class="lp-drawer-note lp-drawer-note--soft">نسخة تجريبية: كل البيانات على الجهاز، مفيش تسجيل ومفيش دفع.</p>
+  </div>
 
   <section class="lp-hero">
     <div class="lp-hero-copy">
@@ -191,6 +209,17 @@
         <button data-mode="register">حساب جديد</button>
       </div>
 
+      <div class="lp-demo-creds" id="demoCreds">
+        <b>حسابات تجريبية - اضغط تدخل على طول</b>
+        <div class="lp-demo-grid">
+          <button type="button" data-demo="student">طالب · student@gigz.app</button>
+          <button type="button" data-demo="teacher">مدرس · teacher@gigz.app</button>
+          <button type="button" data-demo="parent">ولي أمر · parent@gigz.app</button>
+          <button type="button" data-demo="admin">إدارة · admin@gigz.app</button>
+        </div>
+        <small>كلمة المرور للطالب والمدرس وولي الأمر: Gigz#2026 · للإدارة: Gigz@1234</small>
+      </div>
+
       <div id="authError" class="auth-error" style="display:none"></div>
 
       <form id="authForm" novalidate>
@@ -231,36 +260,6 @@
   <div class="toast-wrap" id="toasts"></div>
   <script src="js/auth.js"></script>
 <script src="js/sfx.js"></script>
-
-<style>
-.lp-demo{border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:12px;background:#fff}
-.lp-demo p{margin:0 0 10px;font-size:12.5px;color:var(--muted);text-align:center}
-.lp-demo .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.lp-demo button{border:1px solid var(--line);background:var(--bg-soft);color:var(--ink);border-radius:10px;
-  padding:11px 8px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
-.lp-demo button:hover{border-color:var(--brand);color:var(--brand)}
-</style>
-<script src="js/demo-api.js"></script>
-<script>
-(function(){
-  function boot(){
-    var card=document.querySelector('.lp-auth'); if(!card || card.querySelector('.lp-demo')) return;
-    var form=card.querySelector('form'); if(form) form.style.display='none';
-    var tabs=card.querySelector('.auth-tabs'); if(tabs) tabs.style.display='none';
-    var box=document.createElement('div');
-    box.className='lp-demo';
-    box.innerHTML='<p>عرض تجريبي بالبيانات الكاملة — اختار مين هتدخل بيه</p><div class="row">'+
-      [['student','طالب'],['teacher','مدرس'],['parent','ولي أمر'],['admin','الإدارة']].map(function(r){
-        return '<button data-role="'+r[0]+'">'+r[1]+'</button>';}).join('')+'</div>';
-    card.appendChild(box);
-    box.addEventListener('click',function(e){
-      var b=e.target.closest('[data-role]'); if(!b) return;
-      window.gzDemoSetRole(b.getAttribute('data-role'));
-      location.href='app.html';
-    });
-  }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
-})();
-</script>
+<script src="js/demo-login.js"></script>
 </body>
 </html>

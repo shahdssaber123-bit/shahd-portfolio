@@ -118,7 +118,7 @@
     "الاسم والبريد وكلمة مرور ٨ حروف مطلوبين":"Name, email and a password of at least 8 characters are required",
     "ضيف سؤال واحد على الأقل":"Add at least one question",
     "حصل خطأ، جرّب تاني":"Something went wrong, try again","تم الحفظ":"Saved",
-    "تم تسجيلك في الكورس ✅":"You're enrolled in the course","لم يُسلّم":"Not submitted",
+    "تم تسجيلك في الكورس":"You're enrolled in the course","لم يُسلّم":"Not submitted",
     "لم يحدد":"Not set","جيد جدًا":"Very good","حصة مباشرة":"Live session",
     "عنوان الكورس":"Course title","عنوان الواجب":"Assignment title","عنوان الإعلان":"Announcement title",
     "حلّك هنا…":"Your answer here…","هنكمل من":"We'll continue from","حفظ الشغل":"Save work",

@@ -247,3 +247,81 @@ body.lp .lp-foot p{ color:var(--muted); font-size:11.5px; margin:0; }
   body.lp .lp-auth{ padding:20px; }
   body.lp .lp-foot{ flex-direction:column; align-items:flex-start; padding:18px 18px 32px; margin-top:44px; }
 }
+
+/* ---------- mobile navigation ---------- */
+body.lp .lp-burger{ display:none; }
+@media (max-width:980px){
+  body.lp .lp-head{ padding:10px 16px; gap:10px; }
+  body.lp .lp-cta{ display:none; }
+  body.lp .lp-burger{
+    display:inline-flex; flex-direction:column; justify-content:center; gap:4px;
+    width:42px; height:42px; border:1px solid var(--line); border-radius:11px;
+    background:#fff; margin-inline-start:auto; cursor:pointer; padding:0 10px;
+  }
+  body.lp .lp-burger span{ display:block; height:2px; border-radius:2px; background:var(--ink); }
+  body.lp .lp-burger[aria-expanded="true"] span:nth-child(1){ transform:translateY(6px) rotate(45deg); }
+  body.lp .lp-burger[aria-expanded="true"] span:nth-child(2){ opacity:0; }
+  body.lp .lp-burger[aria-expanded="true"] span:nth-child(3){ transform:translateY(-6px) rotate(-45deg); }
+  body.lp .lp-drawer{
+    position:fixed; inset:0; z-index:200; background:#fff;
+    display:flex; flex-direction:column; padding:0 0 18px;
+    overflow-y:auto; -webkit-overflow-scrolling:touch;
+  }
+  body.lp .lp-drawer[hidden]{ display:none; }
+  body.lp .lp-drawer-head{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 18px; border-bottom:1px solid var(--line); position:sticky; top:0; background:#fff; z-index:1;
+  }
+  body.lp .lp-drawer-head .lp-brand{ display:flex; align-items:center; gap:8px; }
+  body.lp .lp-drawer-close{
+    width:40px; height:40px; border:1px solid var(--line); border-radius:11px; background:#fff;
+    font-size:22px; line-height:1; color:var(--ink); cursor:pointer; display:grid; place-items:center;
+  }
+  body.lp .lp-drawer a{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:17px 20px; font-size:16px; font-weight:700; color:var(--ink);
+    border-bottom:1px solid var(--line-2);
+  }
+  body.lp .lp-drawer a::after{ content:"›"; color:var(--muted); font-size:20px; font-weight:400; }
+  body.lp .lp-drawer a:last-child{ border-bottom:0; }
+  body.lp .lp-drawer a:last-child::after{ content:""; }
+  body.lp .lp-drawer a:last-of-type::after{ content:""; }
+  body.lp .lp-drawer .lp-drawer-cta::after{ content:none !important; }
+  body.lp .lp-drawer .lp-drawer-cta{
+    margin:16px 18px 0; text-align:center; justify-content:center;
+    background:var(--brand); color:#fff; border-radius:12px; border:0; padding:15px 18px;
+  }
+  body.lp.lp-locked{ overflow:hidden; }
+  body.lp .lp-drawer[hidden]{ display:none; }
+  body.lp .lp-drawer a{ padding:13px 4px; font-size:15px; font-weight:700; color:var(--ink); border-bottom:1px solid var(--line-2); }
+  body.lp .lp-drawer a:last-child{ border-bottom:0; }
+  body.lp .lp-drawer .lp-drawer-cta{
+    margin-top:8px; text-align:center; background:var(--brand); color:#fff; border-radius:12px; border:0;
+  }
+}
+/* ---------- hero + auth at 390 ---------- */
+@media (max-width:520px){
+  body.lp .lp-hero{ padding-top:18px; }
+  body.lp .lp-hero-art > img{ aspect-ratio:4/3; border-radius:16px; }
+  body.lp .lp-hero-art{ margin-top:6px; }
+  body.lp .lp-hero h1{ font-size:31px; line-height:1.22; }
+  body.lp .lp-actions .lp-btn{ flex:1 1 auto; justify-content:center; }
+}
+body.lp .lp-demo-creds{
+  margin:0 0 14px; padding:12px 13px; border:1px solid var(--line); border-radius:12px; background:var(--bg-soft);
+}
+body.lp .lp-demo-creds b{ display:block; font-size:12.5px; margin-bottom:8px; color:var(--ink); }
+body.lp .lp-demo-creds small{ display:block; margin-top:8px; font-size:11px; color:var(--muted); line-height:1.6; }
+body.lp .lp-demo-grid{ display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+body.lp .lp-demo-grid button{
+  border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:9px;
+  padding:9px 6px; font:inherit; font-size:11.5px; font-weight:700; cursor:pointer;
+}
+body.lp .lp-demo-grid button:hover{ border-color:var(--brand); color:var(--brand); }
+
+/* سطر القيمة في قائمة الموبايل */
+.lp-drawer-note {
+  margin: 14px 4px 0; font-size: 12.5px; line-height: 1.9; color: var(--ink-2, #4A5565);
+  padding-top: 14px; border-top: 1px solid var(--line, #E6E4DB);
+}
+.lp-drawer-note--soft { margin-top: 6px; padding-top: 0; border-top: 0; font-size: 12.5px; color: var(--ink-2, #4A5565); font-weight: 600; }

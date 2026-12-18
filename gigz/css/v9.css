@@ -644,3 +644,54 @@ html[data-theme="dark"] .topnav a.active,html[data-theme="dark"] .topnav a[aria-
 
 /* floating assistant button: never stretch, always a pill anchored on the inline-end side */
 .shufla-fab{width:max-content!important;max-width:170px!important;inset-inline-start:auto!important;left:auto;right:auto}
+
+
+/* =====================================================================
+   v12 — التوست والزر العائم فوق الشريط السفلي، والمعادلات معزولة عن الاتجاه
+   ===================================================================== */
+.toast { display: flex; align-items: center; gap: 8px; }
+.toast .icon { width: 15px; height: 15px; flex: none; }
+.toast > span { min-width: 0; }
+
+.ltr-run { direction: ltr; unicode-bidi: isolate; }
+
+.q-head { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 10px; }
+.q-head .q-n { font-weight: 800; font-size: 13px; flex: none; line-height: 1.9; }
+.q-head .q-text { margin: 0; font-weight: 700; font-size: 13.5px; line-height: 1.9; flex: 1; min-width: 0; }
+.q-head .q-pts {
+  flex: none; font-size: 10.5px; font-weight: 700; color: var(--muted);
+  background: #EEF3EE; border: 1px solid var(--line); border-radius: 999px;
+  padding: 2px 9px; white-space: nowrap; margin-top: 4px;
+}
+html[data-theme="dark"] .q-head .q-pts { background: #16211C; }
+
+@media (max-width: 900px) {
+  .toast-wrap {
+    left: 12px; right: 12px; bottom: calc(142px + env(safe-area-inset-bottom));
+    align-items: stretch;
+  }
+  .toast { max-width: 100%; }
+  /* شعلة بقت جوه الشريط السفلي نفسه: مش فوق المحتوى ومش فوق الشريط */
+  .shufla-fab {
+    bottom: calc(16px + env(safe-area-inset-bottom)) !important;
+    inset-inline-end: 16px !important;
+    width: 44px !important; height: 44px !important; min-width: 0 !important;
+    padding: 0 !important; border-radius: 50% !important; overflow: hidden !important;
+    display: grid !important; place-items: center !important;
+    box-shadow: none !important;
+  }
+  .shufla-fab > * { font-size: 0 !important; }
+  .shufla-fab .icon, .shufla-fab svg { width: 19px !important; height: 19px !important; }
+  .mnav { padding-inline-end: 62px !important; }
+  /* الفلاتر: مفيش عنصر يتيم في صف لوحده — كلها بعرض كامل */
+  .mkt-toolbar { grid-template-columns: 1fr !important; }
+  .mkt-toolbar select, .mkt-toolbar .search { grid-column: 1 / -1 !important; width: 100% !important; }
+}
+
+/* رقم واحد بشكل واحد في أي صف: نفس الوزن ونفس شكل الأرقام */
+.num { color: var(--ink); font-weight: 700; font-variant-numeric: lining-nums tabular-nums; }
+
+/* demo: no English toggle until the translation is complete */
+#langBtn{display:none !important}
+/* demo: dark mode is not finished on several surfaces, so the demo ships light only */
+#themeBtn{display:none !important}
