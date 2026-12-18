@@ -142,4 +142,38 @@
     menu.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function(){closeMenu();if (a.hasAttribute("download")) burger.focus();}); });
   }
 
+
+  /* ---------- hero name types itself out, one character at a time ---------- */
+  function typeName() {
+    if (reduce) return;
+    var name = document.querySelector(".hero__name");
+    if (!name || name.dataset.typed === "1") return;
+    var host = name.querySelector(".hn--lat");
+    if (!host) return;
+    name.dataset.typed = "1";
+    var i = 0;
+    (function walk(node) {
+      for (var n = node.firstChild; n; ) {
+        var next = n.nextSibling;
+        if (n.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          for (var c = 0; c < n.nodeValue.length; c++) {
+            var sp = document.createElement("span");
+            sp.className = "ch";
+            sp.style.setProperty("--ch", i++);
+            sp.textContent = n.nodeValue.charAt(c);
+            frag.appendChild(sp);
+          }
+          node.replaceChild(frag, n);
+        } else if (n.nodeType === 1) { walk(n); }
+        n = next;
+      }
+    })(host);
+    if (!i) return;
+    name.classList.add("typing");
+    void name.offsetWidth;
+    name.classList.add("run");
+    window.setTimeout(function () { name.classList.remove("typing", "run"); }, (i - 1) * 175 + 600);
+  }
+  document.addEventListener("portfolio:hero-ready", typeName);
 })();

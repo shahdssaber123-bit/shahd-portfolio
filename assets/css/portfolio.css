@@ -23,7 +23,7 @@
   --serif:"Bodoni","Times New Roman",serif;
   --disp:"Bricolage","Inter",Helvetica,sans-serif;
   --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
-  --nav-h:84px;
+  --nav-h:81px;--hero-gap:20px;
   --wrap:1240px;
   --pad:44px;
   --ease:cubic-bezier(.22,.61,.36,1);
@@ -34,7 +34,7 @@
 }
 
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:110px;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 24px);-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 body.is-locked{overflow:hidden}
 img{max-width:100%;height:auto;display:block}
@@ -85,7 +85,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .pill--xs{padding:9px 18px;font-size:10.5px}
 
 /* ---------- nav ---------- */
-.nav{position:fixed;top:14px;left:0;right:0;z-index:200;display:flex;justify-content:center;gap:10px;padding:0 22px;transition:transform .5s var(--ease),opacity .4s var(--ease)}
+.nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content:center;gap:10px;padding:0 22px;transition:transform .5s var(--ease),opacity .4s var(--ease)}
 .nav.is-hidden{transform:translateY(-140%)}
 .nav__capsule{display:flex;align-items:center;gap:6px;padding:7px 9px;border-radius:999px;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.8);box-shadow:0 16px 40px -22px rgba(20,1,0,.45);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%)}
 .nav__mark{width:44px;height:44px;border-radius:999px;display:grid;place-items:center;color:var(--ink);transition:background .3s var(--ease)}
@@ -118,7 +118,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .menu__foot{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--cream-70)}
 
 /* ---------- hero ---------- */
-.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;padding-top:104px;overflow:hidden}
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;padding-top:calc(var(--nav-h) + var(--hero-gap));overflow:hidden}
 .hero__name{position:relative;z-index:1;font-family:var(--serif);font-weight:400;text-align:center;font-size:clamp(56px,12.4vw,188px);line-height:.82;letter-spacing:-.035em;padding:0 16px;white-space:nowrap}
 .hero__name .ital{font-style:italic;color:var(--ink)}
 .hero__stage{position:relative;flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:start;gap:18px;max-width:var(--wrap);width:100%;margin:0 auto;padding:14px var(--pad) 30px}
@@ -185,6 +185,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .ribbon__track,.band__track{animation:none!important}
   *{transition-duration:.001ms!important;animation-duration:.001ms!important}
 }
+
+/* the bar's real height: 2x nav padding + the capsule + the hairline */
+@media (min-width:861px){:root{--nav-h:85px}}
+@media (min-width:900px){:root{--nav-h:89px}}
 
 /* ============================================================
    Shahd Saber — components
@@ -331,16 +335,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 }
 
 @media (max-width:860px){
-  .hero{min-height:auto;padding-top:92px}
-  :root{--pad:20px;--nav-h:72px}
+  .hero{min-height:auto}
+  :root{--pad:20px}
   .rail{display:none}
-  .nav{top:10px;padding:0 12px;justify-content:space-between}
+  .nav{justify-content:space-between}
   .nav__links,.nav__pill--light{display:none}
   .nav__burger{display:block}
   .nav__capsule{padding:5px 7px}
   .nav__mark{width:40px;height:40px}
 
-  .hero{min-height:auto;padding-top:92px}
+  .hero{min-height:auto}
   .hero__name{order:-2;white-space:normal;text-align:left;font-size:clamp(48px,14.2vw,80px);line-height:.86;padding:0 var(--pad);margin-bottom:0}
   .hero__stage{grid-template-columns:minmax(0,1fr);gap:14px;padding:0 var(--pad) 64px}
   .hero__figure{order:-1;justify-self:center;height:clamp(240px,33vh,300px);width:auto;margin:-64px 0 10px}
@@ -418,7 +422,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 @media (min-width:900px){
   .hero{display:block;height:100svh;min-height:780px;padding-top:0;overflow:hidden}
-  .hero__name{position:absolute;top:76px;left:0;right:0;z-index:1;margin:0;font-size:clamp(88px,12.6vw,196px);line-height:.8;text-align:center;padding:0 12px}
+  .hero__name{position:absolute;top:calc(var(--nav-h) + 17px);left:0;right:0;z-index:1;margin:0;font-size:clamp(80px,11.4vw,172px);line-height:.8;text-align:center;padding:0 18px;letter-spacing:-.022em}
   .hero__stage{position:absolute;inset:0;display:block;max-width:none;width:auto;margin:0;padding:0}
 
   .hero__figure{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:88%;width:auto;margin:0;z-index:2;align-self:auto}
@@ -570,7 +574,6 @@ html[dir="rtl"] .progress{transform-origin:100% 50%}
     radial-gradient(120% 90% at 88% 8%, #F3D8D2 0%, rgba(243,216,210,0) 55%),
     radial-gradient(90% 80% at 6% 96%, #F7E7DE 0%, rgba(247,231,222,0) 60%),
     linear-gradient(160deg,#FAF3EF 0%,#F7EAE4 46%,#F0DCD6 100%)}
-  .hero__name{top:104px;font-size:clamp(76px,11.1vw,168px);padding:0 26px;letter-spacing:-.012em}
   .hero__figure{height:77%;left:51%}
   .hero__col--l{top:46%;left:calc(var(--pad) + 34px);max-width:318px}
   .hero__col--r{top:46%;right:calc(var(--pad) + 4px);max-width:246px}
@@ -591,7 +594,6 @@ html[dir="rtl"] .progress{transform-origin:100% 50%}
     radial-gradient(85% 95% at -4% 4%, #A80F2E 0%, #C02240 18%, rgba(192,34,64,0) 58%),
     radial-gradient(70% 70% at 96% 0%, #EFC9C2 0%, rgba(239,201,194,0) 60%),
     linear-gradient(102deg,#B3142F 0%,#CC2E48 12%,#E7A5A0 34%,#F5E3DC 56%,#FBF5F1 76%,#F6ECE7 100%)}
-  .hero__name{top:96px;font-size:clamp(84px,15.6vw,228px);letter-spacing:-.022em;padding:0 18px}
   .hero__figure{width:40%;height:auto;left:52%}
   .hero__figure img{width:100%;height:auto}
   .hero__col--r{right:96px;max-width:268px;top:45%}
@@ -600,7 +602,6 @@ html[dir="rtl"] .progress{transform-origin:100% 50%}
 
 /* --- pass 4: head into the name band, name sized to the frame --- */
 @media (min-width:900px){
-  .hero__name{top:88px;font-size:clamp(80px,14.6vw,214px)}
   .hero__figure{width:46%;left:53%}
   .hero__col--r{top:46%}
   .hero__col--l{top:46%}
@@ -1083,7 +1084,7 @@ body{background:#120A0B;color:#F4ECE5}
 /* the glow must follow her outline, never a rectangle */
 .hero__figure::before{display:none!important}
 /* masthead: real air under the nav */
-@media (min-width:900px){ .hero__name{font-size:clamp(80px,11.4vw,172px)!important;top:106px!important} }
+@media (min-width:900px){ .hero__name{font-size:clamp(80px,11.4vw,172px)!important} }
 /* mobile: keep the chat button off the ticker band */
 /* the floating chat button must clear the ticker band at every width */
 .chat{bottom:calc(59px + 18px)!important}
@@ -1279,7 +1280,7 @@ body::after{opacity:.025}
 }
 @media(max-width:380px){.hero__figure{height:min(47vh,367px)!important}}
 @media(min-width:701px) and (max-width:899px){
-  .hero{min-height:min(78svh,760px);padding-top:101px}
+  .hero{min-height:min(78svh,760px)}
   .hero__stage{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;padding:0 7vw 20px;align-content:stretch;align-items:center}
   .hero__col--l{align-self:center;text-align:start}
   .hero__figure{height:min(45vh,404px)!important;align-self:end}
@@ -1866,7 +1867,7 @@ html[lang="ar"] .crt__desc{letter-spacing:0}
 
 /* ---- mobile-first hero: the name, then her, then the words ---- */
 @media (max-width:760px){
-  .hero{padding-top:78px;min-height:auto}
+  .hero{min-height:auto;--hero-gap:18px}
   .hero__name{font-size:clamp(58px,19vw,94px);line-height:.82;letter-spacing:-.028em;text-align:left;padding:0 var(--pad);margin:0 0 12px}
   .hero__name .ital{display:inline}
   .hero__stage{display:flex;flex-direction:column;gap:0;padding:0;max-width:none}
@@ -1886,7 +1887,7 @@ html[lang="ar"] .crt__desc{letter-spacing:0}
 
 /* short phones: keep the role line and both buttons above the fold */
 @media (max-width:760px) and (max-height:720px){
-  .hero{padding-top:64px}
+  .hero{--hero-gap:14px}
   .hero__name{font-size:clamp(48px,16.5vw,72px);margin-bottom:8px}
   .hero__figure{margin-bottom:14px}
   .hero__figure{height:clamp(196px,32vh,320px)!important;width:auto!important;margin:0 auto 12px!important;overflow:visible!important}
@@ -1909,7 +1910,7 @@ html[lang="ar"] .crt__desc{letter-spacing:0}
 .nav__pill--dark,.nav__pill--accent{background:#8B2E2E!important}
 
 /* the fixed bar is opaque from the top edge, and nothing paints over it */
-.nav{top:0!important;padding:12px 22px!important;background:#F7F1EA!important;border-bottom:1px solid rgba(26,18,16,.10)!important;box-shadow:0 10px 24px -22px rgba(20,1,0,.5)!important}
+.nav{padding:12px 22px!important;background:#F7F1EA!important;border-bottom:1px solid rgba(26,18,16,.10)!important;box-shadow:0 10px 24px -22px rgba(20,1,0,.5)!important}
 .progress{top:79px!important;z-index:205!important;height:2px!important}
 @media (min-width:900px){.nav{padding:14px 22px!important}.progress{top:71px!important}}
 
@@ -1926,3 +1927,19 @@ html[lang="ar"] .crt__desc{letter-spacing:0}
 .dev__tags span{color:#5E4A46!important}
 .sizes i{color:#F4ECE5!important;border-color:rgba(244,236,229,.30)!important}
 .sizes i.on{color:#F7EFE8!important}
+
+/* ---------- hero name: types itself out, one character at a time ----------
+   The characters are only wrapped and hidden by script, so a failed script or
+   reduced motion leaves the name whole and visible. Inline spans, so the line
+   breaks and the reserved width are exactly what they were. */
+.hero__name.typing .ch{opacity:0}
+.hero__name.typing.run .ch{opacity:1;transition:opacity .26s linear;transition-delay:calc(var(--ch) * 175ms)}
+@media (prefers-reduced-motion:reduce){.hero__name.typing .ch{opacity:1!important;transition:none!important}}
+
+/* ---------- the mark: near-black disc, cream S, light-oxblood hairline ---------- */
+.nav__mark{background:#1A1210!important;color:#F4ECE5!important;
+  box-shadow:inset 0 0 0 1px rgba(218,145,131,.55),0 8px 18px -12px rgba(20,1,0,.55)!important;
+  transition:background .3s var(--ease),box-shadow .3s var(--ease),transform .3s var(--ease)!important}
+.nav__mark:hover,.nav__mark:focus-visible{background:#241618!important;color:#F4ECE5!important;
+  box-shadow:inset 0 0 0 1px rgba(218,145,131,.95),0 12px 24px -12px rgba(20,1,0,.62)!important;
+  transform:translateY(-1px)}

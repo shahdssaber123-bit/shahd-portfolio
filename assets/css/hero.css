@@ -26,7 +26,7 @@
 
 @media (min-width:900px){
   .hero{display:block;height:100svh;min-height:780px;padding-top:0;overflow:hidden}
-  .hero__name{position:absolute;top:76px;left:0;right:0;z-index:1;margin:0;font-size:clamp(88px,12.6vw,196px);line-height:.8;text-align:center;padding:0 12px}
+  .hero__name{position:absolute;top:calc(var(--nav-h) + 17px);left:0;right:0;z-index:1;margin:0;font-size:clamp(80px,11.4vw,172px);line-height:.8;text-align:center;padding:0 18px;letter-spacing:-.022em}
   .hero__stage{position:absolute;inset:0;display:block;max-width:none;width:auto;margin:0;padding:0}
 
   .hero__figure{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:88%;width:auto;margin:0;z-index:2;align-self:auto}
@@ -178,7 +178,6 @@ html[dir="rtl"] .progress{transform-origin:100% 50%}
     radial-gradient(120% 90% at 88% 8%, #F3D8D2 0%, rgba(243,216,210,0) 55%),
     radial-gradient(90% 80% at 6% 96%, #F7E7DE 0%, rgba(247,231,222,0) 60%),
     linear-gradient(160deg,#FAF3EF 0%,#F7EAE4 46%,#F0DCD6 100%)}
-  .hero__name{top:104px;font-size:clamp(76px,11.1vw,168px);padding:0 26px;letter-spacing:-.012em}
   .hero__figure{height:77%;left:51%}
   .hero__col--l{top:46%;left:calc(var(--pad) + 34px);max-width:318px}
   .hero__col--r{top:46%;right:calc(var(--pad) + 4px);max-width:246px}
@@ -199,7 +198,6 @@ html[dir="rtl"] .progress{transform-origin:100% 50%}
     radial-gradient(85% 95% at -4% 4%, #A80F2E 0%, #C02240 18%, rgba(192,34,64,0) 58%),
     radial-gradient(70% 70% at 96% 0%, #EFC9C2 0%, rgba(239,201,194,0) 60%),
     linear-gradient(102deg,#B3142F 0%,#CC2E48 12%,#E7A5A0 34%,#F5E3DC 56%,#FBF5F1 76%,#F6ECE7 100%)}
-  .hero__name{top:96px;font-size:clamp(84px,15.6vw,228px);letter-spacing:-.022em;padding:0 18px}
   .hero__figure{width:40%;height:auto;left:52%}
   .hero__figure img{width:100%;height:auto}
   .hero__col--r{right:96px;max-width:268px;top:45%}
@@ -208,7 +206,6 @@ html[dir="rtl"] .progress{transform-origin:100% 50%}
 
 /* --- pass 4: head into the name band, name sized to the frame --- */
 @media (min-width:900px){
-  .hero__name{top:88px;font-size:clamp(80px,14.6vw,214px)}
   .hero__figure{width:46%;left:53%}
   .hero__col--r{top:46%}
   .hero__col--l{top:46%}

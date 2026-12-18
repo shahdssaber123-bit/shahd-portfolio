@@ -19,16 +19,16 @@
 }
 
 @media (max-width:860px){
-  .hero{min-height:auto;padding-top:92px}
-  :root{--pad:20px;--nav-h:72px}
+  .hero{min-height:auto}
+  :root{--pad:20px}
   .rail{display:none}
-  .nav{top:10px;padding:0 12px;justify-content:space-between}
+  .nav{justify-content:space-between}
   .nav__links,.nav__pill--light{display:none}
   .nav__burger{display:block}
   .nav__capsule{padding:5px 7px}
   .nav__mark{width:40px;height:40px}
 
-  .hero{min-height:auto;padding-top:92px}
+  .hero{min-height:auto}
   .hero__name{order:-2;white-space:normal;text-align:left;font-size:clamp(48px,14.2vw,80px);line-height:.86;padding:0 var(--pad);margin-bottom:0}
   .hero__stage{grid-template-columns:minmax(0,1fr);gap:14px;padding:0 var(--pad) 64px}
   .hero__figure{order:-1;justify-self:center;height:clamp(240px,33vh,300px);width:auto;margin:-64px 0 10px}

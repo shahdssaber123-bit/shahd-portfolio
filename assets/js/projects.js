@@ -35,6 +35,7 @@ window.PROJECTS = [
     outcomeAr: "تدخل تلاقي يوم الموزّع كامل، من عرض السعر للفاتورة المحصّلة.",
     stack: ["Laravel", "MySQL", "JavaScript"],
     shot: "assets/img/projects/live-smallpro-768.webp",
+    shotFull: "assets/img/projects/smallpro-full.jpg",
     responsive: "assets/img/projects/live-smallpro",
     url: "https://shahdssaber123-bit.github.io/shahd-portfolio/smallpro/"
   },

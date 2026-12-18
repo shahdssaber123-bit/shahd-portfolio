@@ -99,7 +99,7 @@ body{background:#120A0B;color:#F4ECE5}
 /* the glow must follow her outline, never a rectangle */
 .hero__figure::before{display:none!important}
 /* masthead: real air under the nav */
-@media (min-width:900px){ .hero__name{font-size:clamp(80px,11.4vw,172px)!important;top:106px!important} }
+@media (min-width:900px){ .hero__name{font-size:clamp(80px,11.4vw,172px)!important} }
 /* mobile: keep the chat button off the ticker band */
 /* the floating chat button must clear the ticker band at every width */
 .chat{bottom:calc(59px + 18px)!important}
@@ -295,7 +295,7 @@ body::after{opacity:.025}
 }
 @media(max-width:380px){.hero__figure{height:min(47vh,367px)!important}}
 @media(min-width:701px) and (max-width:899px){
-  .hero{min-height:min(78svh,760px);padding-top:101px}
+  .hero{min-height:min(78svh,760px)}
   .hero__stage{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;padding:0 7vw 20px;align-content:stretch;align-items:center}
   .hero__col--l{align-self:center;text-align:start}
   .hero__figure{height:min(45vh,404px)!important;align-self:end}
