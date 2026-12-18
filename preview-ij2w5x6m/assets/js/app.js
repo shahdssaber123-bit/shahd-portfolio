@@ -12,17 +12,27 @@
   var hero = document.querySelector(".hero");
 
   function runIntro() {
+    var done = false;
     function finish() {
-      if (intro) intro.hidden = true;
-      if (curtain) curtain.hidden = true;
-      if (hero) hero.classList.add("is-in");
+      if (done) return;
+      done = true;
+      if (intro) { intro.hidden = true; intro.classList.remove("is-play", "is-out"); }
       body.classList.remove("is-locked");
+      if (hero) hero.classList.add("is-in");
       document.dispatchEvent(new Event("portfolio:hero-ready"));
     }
-    if (reduce || !window.gsap || !intro || sessionStorage.getItem("shahd-intro")) {finish();return;}
-    sessionStorage.setItem("shahd-intro", "1");
-    intro.classList.add("is-draw", "is-rule");
-    gsap.to(intro, {opacity:0, duration:.25, delay:.23, onComplete:finish});
+    if (!intro) { finish(); return; }
+    /* The opening mark plays on every load. Nothing here depends on GSAP or storage. */
+    body.classList.add("is-locked");
+    intro.hidden = false;
+    intro.classList.add("is-play");
+    intro.addEventListener("pointerdown", finish);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") finish(); });
+    setTimeout(function () {
+      if (reduce) { finish(); return; }
+      intro.classList.add("is-out");
+      setTimeout(finish, 520);
+    }, reduce ? 1000 : 1950);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", runIntro, {once:true});
   else runIntro();

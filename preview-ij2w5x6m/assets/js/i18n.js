@@ -85,6 +85,7 @@ window.I18N_AR = {
  "Seven products": "سبعة منتجات",
  "built so far.": "بُنيت حتى الآن.",
  "Who am I": "من أنا",
+ "Graduation · 2026": "التخرّج · 2026",
  "A JUNIOR DEVELOPER": "مطوّرة مبتدئة",
  "WITH": "مع",
  "SEVEN": "سبعة",
@@ -173,6 +174,8 @@ window.I18N_AR = {
  "Designed and built with care.": "صُمّم وبُني بعناية.",
  "That makes your": "ده اللي بيخلّي",
  "idea real.": "فكرتك حقيقية.",
+ "I turn ideas into products": "بحوّل الأفكار لمنتجات",
+ "that run.": "بتشتغل فعلًا.",
  "Download CV": "تحميل السيرة",
  "Loading": "جارٍ التحميل"
 };

@@ -149,7 +149,7 @@
     var lb = document.getElementById("lang");
     if (lb) lb.setAttribute("aria-label", l === "ar" ? "EN، التبديل إلى الإنجليزية" : "AR, switch to Arabic");
     document.title = l === "ar" ? (AR["Shahd Saber — Junior Full-Stack Web Developer"] || document.title) : "Shahd Saber — Junior Full-Stack Web Developer";
-    var labelPairs = [["#chat, #chat-nav", "Contact Shahd", "تواصل مع شهد"], [".nav__mark", "Shahd Saber, home", "شهد صابر، الرئيسية"], ["#back-top", "Back to top", "العودة إلى أعلى الصفحة"], [".nav__links", "Sections", "الأقسام"], [".menu__nav", "Mobile sections", "أقسام الموقع"], ["#numbers", "Numbers", "أرقام"], [".about__main", "Portrait of Shahd Saber", "صورة شهد صابر"], [".about__second img, .hero__figure img", "Shahd Saber", "شهد صابر"]];
+    var labelPairs = [["#chat, #chat-nav", "Contact Shahd", "تواصل مع شهد"], [".nav__mark", "Shahd Saber, home", "شهد صابر، الرئيسية"], ["#back-top", "Back to top", "العودة إلى أعلى الصفحة"], [".nav__links", "Sections", "الأقسام"], [".menu__nav", "Mobile sections", "أقسام الموقع"], ["#numbers", "Numbers", "أرقام"], [".about__main", "Portrait of Shahd Saber", "صورة شهد صابر"], [".hero__figure img", "Shahd Saber", "شهد صابر"]];
     labelPairs.forEach(function(pair){document.querySelectorAll(pair[0]).forEach(function(el){el.setAttribute(el.tagName === "IMG" ? "alt" : "aria-label", pair[l === "ar" ? 2 : 1]);});});
     var sound = document.getElementById("sound");
     if (sound) sound.setAttribute("aria-label", l === "ar" ? (Sound.isOn() ? "كتم الصوت" : "تشغيل الصوت") : (Sound.isOn() ? "Mute sound" : "Unmute sound"));

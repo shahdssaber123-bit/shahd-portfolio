@@ -63,6 +63,14 @@
       });});
       document.querySelectorAll('.rule').forEach(function(e){rules.observe(e);});
     }
+    /* a section heading must never sit sliced at the top edge: it fades as it leaves */
+    if (window.ScrollTrigger) {
+      document.querySelectorAll('.shead').forEach(function (s) {
+        ScrollTrigger.create({trigger:s,start:'bottom 210px',end:'bottom 80px',
+          onEnter:function(){s.classList.add('is-leaving');},
+          onLeaveBack:function(){s.classList.remove('is-leaving');}});
+      });
+    }
     if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) {e.target.classList.toggle('mesh-on',e.isIntersecting);});
