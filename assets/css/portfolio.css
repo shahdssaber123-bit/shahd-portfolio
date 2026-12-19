@@ -1781,7 +1781,7 @@ body{color:#1A1210}
 .case.is-open .case__plus{background:#8B2E2E!important;color:#F6F1EB!important}
 .case__body,.case__p,.case__h{color:#1A1210!important}
 /* hero portrait: held in a shaped panel so the cutout's own ground reads as intent */
-.hero__figure{background:#F1E7DD!important;border:1px solid rgba(26,18,16,.09)!important;border-bottom:0!important;border-radius:240px 240px 0 0!important;overflow:hidden!important;box-shadow:0 50px 90px -70px rgba(74,28,20,.55)!important}
+.hero__figure{background:radial-gradient(120% 88% at 50% 40%, #EFDCC9 0%, #DCBBA0 58%, #C79C79 100%)!important;border:1px solid rgba(26,18,16,.09)!important;border-bottom:0!important;border-radius:240px 240px 0 0!important;overflow:hidden!important;box-shadow:0 50px 90px -70px rgba(74,28,20,.55)!important}
 .hero__figure img{filter:saturate(.97) contrast(1.02)}
 /* band */
 .band,.band--flat{background:#8B2E2E!important}
