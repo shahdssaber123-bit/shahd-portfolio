@@ -83,5 +83,20 @@ window.PROJECTS = [
     shot: "assets/img/projects/card-tafseelk.webp",
     url: "https://shahdssaber123-bit.github.io/tafseelk/"
   },
+  {
+    name: "Nile Dental",
+    nameAr: "عيادة النيل",
+    domain: "Dental clinic",
+    domainAr: "عيادة أسنان",
+    problem: "A clinic in Mohandessin takes every booking over the phone and WhatsApp, so the receptionist answers the same questions about treatments, prices and opening hours all day, and writes the same answers out again for every patient.",
+    problemAr: "عيادة في المهندسين بتستقبل كل الحجوزات بالتليفون والواتساب، فموظفة الاستقبال بترد على نفس الأسئلة عن الخدمات والأسعار والمواعيد طول اليوم، وبتكتب نفس الردود لكل مريض من الأول.",
+    built: "A bilingual clinic site, Arabic first and right to left, with a full English mode: the treatments and what each one covers, the doctors, the clinic gallery, patient reviews with a rating block, an FAQ, the opening hours and the address, and calling or WhatsApp in one tap, all driven from a single data file with 91 translated strings.",
+    builtAr: "موقع عيادة بالعربي أولاً وباتجاه RTL، مع وضع إنجليزي كامل: الخدمات وكل واحدة بتشمل إيه، والأطباء، وجاليري العيادة، وتقييمات المرضى، وأسئلة شائعة، والمواعيد والعنوان، واتصال أو واتساب بضغطة، كله متغذي من ملف بيانات واحد بـ91 نص مترجم.",
+    outcome: "The page answers what the clinic was answering one call at a time, in the patient's own language, and every call or message starts from a page that already showed the treatment, the doctors and the hours.",
+    outcomeAr: "الصفحة بترد على اللي العيادة كانت بترد عليه مكالمة ورا مكالمة، بلغة المريض، وكل مكالمة أو رسالة بتبدأ من صفحة عرضت الخدمة والأطباء والمواعيد.",
+    stack: ["HTML & CSS", "JavaScript", "RTL", "Bilingual"],
+    shot: "assets/img/projects/card-nile.webp",
+    url: "https://shahdssaber123-bit.github.io/nile-dental/"
+  },
 
 ];
