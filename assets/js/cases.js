@@ -107,6 +107,11 @@
 
     btn.appendChild(frame);
     btn.appendChild(meta);
+    var line = el("span", "case__line", field(l, p.builtAr, p.built));
+    btn.appendChild(line);
+    var tags = el("span", "case__tags");
+    (p.stack || []).slice(0, 4).forEach(function (s) { tags.appendChild(el("span", "case__tag", s)); });
+    btn.appendChild(tags);
 
     art.__data = p;
     art.appendChild(btn);
