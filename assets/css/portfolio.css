@@ -2050,3 +2050,12 @@ section[id],section[id] .shead,section[id] h2{scroll-margin-top:calc(var(--nav-h
 .hero__figure .hero__backword>span:nth-child(1){transform:rotate(-2.2deg) translateX(-2%)}
 .hero__figure .hero__backword>span:nth-child(2){transform:rotate(1.3deg) translateX(2.5%)}
 .hero__figure picture{position:relative;z-index:1;display:block}
+
+/* --- hero backdrop wordmark: staggered arrival (2026-12-19) --- */
+@keyframes wm-rise-a{from{opacity:0;transform:rotate(-2.2deg) translateX(-2%) translateY(16px)}to{opacity:1;transform:rotate(-2.2deg) translateX(-2%)}}
+@keyframes wm-rise-b{from{opacity:0;transform:rotate(1.3deg) translateX(2.5%) translateY(16px)}to{opacity:1;transform:rotate(1.3deg) translateX(2.5%)}}
+.hero.is-in .hero__figure .hero__backword>span:nth-child(1){animation:wm-rise-a .9s var(--ease-out) both;animation-delay:.34s}
+.hero.is-in .hero__figure .hero__backword>span:nth-child(2){animation:wm-rise-b .9s var(--ease-out) both;animation-delay:.46s}
+@media (prefers-reduced-motion:reduce){
+  .hero.is-in .hero__figure .hero__backword>span{animation:none!important;opacity:1!important}
+}
