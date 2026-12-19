@@ -1,0 +1,37 @@
+Mariam Fouad - photograph credits
+
+Every frame on the site is a real photograph under a free licence. The site shows no credit
+lines (the design has none by request); this file records the source of each file so the
+provenance is auditable.
+
+Photographs: Unsplash License (free for commercial use, attribution not required).
+Source for each is https://images.unsplash.com/<photo id> below.
+
+assets/img/alley.jpg   https://images.unsplash.com/22-1720807740626-a556420773c7
+assets/img/bazaar.jpg   https://images.unsplash.com/19-1729956816147-92d4d2ef48ac
+assets/img/cairo-rooftops.jpg   https://images.unsplash.com/07-1572252009286-268acec5ca0a
+assets/img/citadel.jpg   https://images.unsplash.com/10-1640956641338-5a07e5811ca6
+assets/img/columns.jpg   https://images.unsplash.com/15-1689876405589-666038511bf9
+assets/img/copper-shop.jpg   https://images.unsplash.com/20-1707173149159-302e7c89889d
+assets/img/domes-dusk.jpg   https://images.unsplash.com/09-1653185105481-c5b316c358f6
+assets/img/downtown.jpg   https://images.unsplash.com/28-1608546042095-dbcd37334e22
+assets/img/fruit-stall.jpg   https://images.unsplash.com/29-1722383208023-04b6615edf5c
+assets/img/giza.jpg   https://images.unsplash.com/02-1643667996984-fcc69743449d
+assets/img/giza-dusk.jpg   https://images.unsplash.com/05-1574864745093-5566c5be5855
+assets/img/historic-cairo.jpg   https://images.unsplash.com/21-1707172889437-dc6f210ea44a
+assets/img/lanterns.jpg   https://images.unsplash.com/18-1710211288826-b7df3ab71588
+assets/img/minarets.jpg   https://images.unsplash.com/11-1595979904086-471704dc0e81
+assets/img/night-market.jpg   https://images.unsplash.com/27-1668964413056-d6a503257522
+assets/img/nile.jpg   https://images.unsplash.com/12-1719659018185-8a239c35fb4a
+assets/img/pharaohs.jpg   https://images.unsplash.com/16-1683891043389-31a5ca0692f8
+assets/img/pigeon-keeper.jpg   https://images.unsplash.com/31-1599456671773-7a733a880728
+assets/img/shopfront.jpg   https://images.unsplash.com/25-1720807740635-c06c48ff5835
+assets/img/stall-dark.jpg   https://images.unsplash.com/32-1720553359883-43e221149b74
+assets/img/temple-door.jpg   https://images.unsplash.com/14-1762858341012-3664a9b434c4
+assets/img/tomato-stall.jpg   https://images.unsplash.com/24-1720807740685-d9cdcb0836a7
+assets/img/tomb.jpg   https://images.unsplash.com/13-1632944398987-494eebe663be
+assets/img/treasure-shop.jpg   https://images.unsplash.com/30-1679067174246-f72c18d544cc
+
+Portrait: assets/img/mariam.jpg
+  Pexels photo 15154961, Pexels License (free to use, attribution not required).
+  https://www.pexels.com/photo/beautiful-young-woman-in-hijab-portrait-15154961/
