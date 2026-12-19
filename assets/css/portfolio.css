@@ -2075,3 +2075,11 @@ section[id],section[id] .shead,section[id] h2{scroll-margin-top:calc(var(--nav-h
   mask-image:linear-gradient(to bottom,#000 93%,rgba(0,0,0,0) 100%)}
 @media (min-width:900px){.hero__figure{height:72%!important;left:47%!important}}
 @media (max-width:899px){.hero__figure{height:min(40vh,340px)!important;margin:0 auto 0!important}}
+
+/* ---- v5 (his 19:00 voice note): no plate behind her, a touch smaller, dead centre ---- */
+.hero__figure{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important}
+.hero__figure img{filter:drop-shadow(0 16px 28px rgba(20,1,0,.10))!important;mix-blend-mode:normal!important}
+@media (max-width:899px){
+  .hero__figure{position:relative!important;height:min(46vh,392px)!important;margin:0 auto 0!important}
+  .hero__figure img{position:absolute!important;left:50%!important;bottom:0!important;transform:translateX(-50%)!important}
+}
