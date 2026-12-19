@@ -2057,7 +2057,7 @@ section[id],section[id] .shead,section[id] h2{scroll-margin-top:calc(var(--nav-h
 @media (max-width:899px){.hero__figure::after{bottom:-6px;height:28px;width:46%;filter:blur(5px)}}
 
 /* hero portrait: the crimson wordmark reads through her (his 18:36 note) */
-.hero__figure img{opacity:.68}
+.hero__figure img{opacity:1}
 
 /* --- hero backdrop wordmark: staggered arrival (2026-12-19) --- */
 @keyframes wm-rise-a{from{opacity:0;transform:rotate(-2.2deg) translateX(-2%) translateY(16px)}to{opacity:1;transform:rotate(-2.2deg) translateX(-2%)}}
