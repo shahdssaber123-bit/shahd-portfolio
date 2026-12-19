@@ -2042,3 +2042,11 @@ section[id],section[id] .shead,section[id] h2{scroll-margin-top:calc(var(--nav-h
 @media (max-width:600px){
   .hero .hero__figure{height:clamp(280px,42vh,390px)!important;width:auto!important}
 }
+
+/* hero backdrop wordmark: "Shah" over "Shah" in crimson, behind the figure, sized off the figure box */
+.hero__figure{container-type:size}
+.hero__figure .hero__backword{position:absolute;left:50%;bottom:5%;transform:translateX(-50%);z-index:0;display:flex;flex-direction:column;align-items:center;margin:0;font-family:var(--disp);font-style:normal;font-weight:800;font-size:clamp(64px,10.5vw,200px);font-size:41cqh;line-height:.8;letter-spacing:-.05em;color:var(--crimson);white-space:nowrap;mix-blend-mode:multiply;pointer-events:none;user-select:none;-webkit-user-select:none;text-transform:none;text-align:center;direction:ltr;unicode-bidi:isolate;font-kerning:normal}
+.hero__figure .hero__backword>span{display:block}
+.hero__figure .hero__backword>span:nth-child(1){transform:rotate(-2.2deg) translateX(-2%)}
+.hero__figure .hero__backword>span:nth-child(2){transform:rotate(1.3deg) translateX(2.5%)}
+.hero__figure picture{position:relative;z-index:1;display:block}
