@@ -12,6 +12,44 @@
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/v3.css">
 <link rel="stylesheet" href="css/v5.css">
+<style>
+/* --- landing pass: compact mobile header, roomier hero, task-led sign-in --- */
+.lp-cta .cta-short { display: none; }
+
+/* hero: fewer words, more room */
+.lp-hero { padding-top: 64px; padding-bottom: 52px; }
+.lp-hero-copy h1 { font-size: 50px; line-height: 1.2; letter-spacing: -1.4px; }
+.lp-hero-copy p { font-size: 16px; line-height: 1.8; max-width: 430px; margin-top: 20px; }
+.lp-actions { margin-top: 32px; }
+
+/* sign-in card tied to the product */
+.lp-auth-kicker { display: block; width: fit-content; margin: 0 auto 12px; padding: 5px 12px;
+  border: 1px solid #dfe6ff; border-radius: 999px; background: #eef2ff;
+  color: var(--blue); font-size: 11.5px; font-weight: 800; }
+.lp-auth-task { text-align: center; color: var(--ink); font-size: 13px; font-weight: 600;
+  line-height: 1.7; margin: -4px 0 16px; }
+
+@media (max-width: 980px) {
+  .lp-hero-copy h1 { font-size: 32px; line-height: 1.25; }
+  .lp-hero-copy p { font-size: 14.5px; max-width: 520px; }
+  .lp-cta { margin-inline-start: auto; }
+}
+
+@media (max-width: 560px) {
+  .lp-head { padding: 9px 14px; gap: 8px; }
+  .lp-brand img { width: 30px; height: 30px; }
+  .lp-word { font-size: 18px; }
+  .lp-cta { font-size: 11.5px; padding: 8px 13px; border-radius: 10px; box-shadow: 0 6px 16px rgba(43, 75, 255, .18); }
+  .lp-cta .cta-long { display: none; }
+  .lp-cta .cta-short { display: inline; }
+  .lp-hero { padding: 26px 16px 30px; gap: 18px; }
+  .lp-hero-copy h1 { font-size: 29px; letter-spacing: -.6px; }
+  .lp-hero-copy p { font-size: 14px; }
+  .lp-pill { margin-bottom: 14px; }
+  .lp-actions { margin-top: 24px; }
+  .lp-btn { padding: 12px 22px; }
+}
+</style>
 </head>
 <body class="lp">
 
@@ -26,26 +64,18 @@
       <a href="#roles">لكل الأدوار</a>
       <a href="#start">ابدأ الآن</a>
     </nav>
-    <a class="lp-cta" href="#start">دخول / حساب جديد</a>
+    <a class="lp-cta" href="#start"><span class="cta-long">دخول / حساب جديد</span><span class="cta-short">دخول</span></a>
   </header>
 
   <section class="lp-hero">
     <div class="lp-hero-copy">
       <span class="lp-pill">منصة تعليمية مصرية · عربي بالكامل</span>
       <h1>التعليم بقى أهدى.<br><em>والمتابعة بقت حقيقية.</em></h1>
-      <p>
-        كورسات، حصص مباشرة، امتحانات بيحددها المدرس بنفسه، ولوحة متابعة لولي الأمر
-        يشوف فيها كل حركة ابنه. كل ده في مكان واحد، من غير زحمة ولا تعقيد.
-      </p>
+      <p>كورسات وحصص مباشرة وامتحانات من المدرس، ومتابعة لحظية لولي الأمر، كل ده في مكان واحد.</p>
       <div class="lp-actions">
         <a class="lp-btn" href="#start">ابدأ مجانًا</a>
         <a class="lp-btn ghost" href="#why">شوف الفرق</a>
       </div>
-      <ul class="lp-points">
-        <li>أسئلة على قد المنهج اللي انت فيه</li>
-        <li>لوحة ولي أمر بمتابعة لحظية</li>
-        <li>محادثات مباشرة مع المدرس</li>
-      </ul>
     </div>
     <div class="lp-hero-art">
       <img src="img/hero2.jpg" alt="طالب يذاكر على لابتوب في ضوء طبيعي">
@@ -181,8 +211,10 @@
         <img src="img/logo.svg" alt="" width="34" height="34">
         <span class="lp-word">Gig<b>Z</b></span>
       </div>
+      <span class="lp-auth-kicker">ابدأ من هنا</span>
       <h2 id="authTitle">تسجيل الدخول</h2>
-      <p class="sub" id="authSub">أهلًا بيك تاني في GigZ 👋</p>
+      <p class="sub" id="authSub">أهلًا بيك تاني في GigZ</p>
+      <p class="lp-auth-task">حساب واحد يفتح لك كورساتك وواجباتك ودرجاتك.</p>
 
       <div class="auth-tabs">
         <button data-mode="login" class="active">دخول</button>
@@ -223,7 +255,7 @@
           <button type="button" data-demo="parent">ولي أمر · parent@gigz.app</button>
           <button type="button" data-demo="admin">إدارة · admin@gigz.app</button>
         </div>
-        <small>كلمة المرور للطالب والمدرس وولي الأمر: Gigz#2026 · للإدارة: Gigz@1234</small>
+        <small>كلمة المرور للحسابات التجريبية: Gigz#2026</small>
       </div>
 
       <div class="auth-hint" style="margin-top:10px">
