@@ -8,9 +8,28 @@
     'parent@gigz.app': { pass: 'Gigz#2026', role: 'parent' },
     'admin@gigz.app': { pass: 'Gigz@1234', role: 'admin' }
   };
+  /* لما يبقى فيه سيرفر حقيقي (التطبيق الحقيقي) بنعمل تسجيل دخول فعلي بالـ API.
+     في النسخة الاستاتيكية مفيش سيرفر، فبنرجع للطريقة المحلية. */
+  function realLogin(email, pass, done) {
+    try {
+      fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'same-origin',
+        body: JSON.stringify({ email: email, password: pass })
+      }).then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) { done(!!(d && d.user)); })
+        .catch(function () { done(false); });
+    } catch (e) { done(false); }
+  }
+  var EMAIL_OF = { student: 'student@gigz.app', teacher: 'teacher@gigz.app', parent: 'parent@gigz.app', admin: 'admin@gigz.app' };
   function go(role) {
     try { localStorage.setItem('gz_demo_role', role); } catch (e) {}
-    location.href = 'app.html';
+    var email = EMAIL_OF[role];
+    var pass = email && DEMO[email] ? DEMO[email].pass : '';
+    realLogin(email, pass, function (ok) {
+      location.href = ok ? 'app' : 'app.html';
+    });
   }
   function boot() {
     var burger = document.getElementById('lpBurger');
@@ -59,6 +78,17 @@
         }
         var acc = DEMO[email.trim().toLowerCase()];
         if (acc && acc.pass === pass) { go(acc.role); return; }
+        var went = false;
+        realLogin(email.trim(), pass, function (ok) {
+          if (ok) { went = true; location.href = 'app'; }
+        });
+        setTimeout(function () {
+          if (went) return;
+          var saved2 = null;
+          try { saved2 = JSON.parse(localStorage.getItem('gz_demo_account') || 'null'); } catch (err) {}
+          if (saved2 && saved2.email === email.trim()) { go('student'); }
+        }, 900);
+        return;
         var saved = null;
         try { saved = JSON.parse(localStorage.getItem('gz_demo_account') || 'null'); } catch (err) {}
         if (saved && saved.email === email.trim()) { go('student'); return; }

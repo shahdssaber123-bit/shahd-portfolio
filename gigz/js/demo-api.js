@@ -49,52 +49,6 @@
     var path = url.replace(location.origin, '');
     return load().then(function () {
       var key = method + ' ' + path;
-      var mSubmit = path.match(/\/api\/exams\/(\d+)\/submit/);
-      if (method === 'POST' && mSubmit) {
-        return fetch(BASE + 'answer-key.json').then(function (r) { return r.json(); }).then(function (keys) {
-          var k = keys[mSubmit[1]];
-          var body = {};
-          try { body = JSON.parse((init && init.body) || '{}'); } catch (e) {}
-          var answers = body.answers || [];
-          var correct = 0, score = 0, total = 0;
-          (k ? k.answers : []).forEach(function (right, i) {
-            var pts = k.points[i] || 2;
-            total += pts;
-            if (Number(answers[i]) === Number(right)) { correct++; score += pts; }
-          });
-          try {
-            localStorage.setItem('gz_attempt_' + mSubmit[1], JSON.stringify({ answers: answers, score: score, total: total, at: new Date().toISOString() }));
-          } catch (e) {}
-          return new Response(JSON.stringify({ score: score, total: total, correct: correct, questions: (k ? k.answers.length : 0), demo: true }),
-            { status: 200, headers: { 'Content-Type': 'application/json' } });
-        });
-      }
-      /* الطالب اللي سلّم: الإجابة بتتحفظ في المتصفح، وصفحة الامتحان بترجع «مُسلَّم» */
-      var mExam = path.split('?')[0].match(/^\/api\/exams\/(\d+)$/);
-      var mList = path.split('?')[0] === '/api/exams';
-      if (method === 'GET' && (mExam || mList)) {
-        var rec0 = find(key);
-        if (rec0) {
-          var body0 = JSON.parse(JSON.stringify(rec0.body === undefined ? {} : rec0.body));
-          var getA = function (id) {
-            try { return JSON.parse(localStorage.getItem('gz_attempt_' + id) || 'null'); } catch (e) { return null; }
-          };
-          if (mExam) {
-            var at = getA(mExam[1]);
-            if (at) {
-              body0.attempt = { score: at.score, total: at.total, submittedAt: at.at };
-              (body0.questions || []).forEach(function (q, i) { q.mine = at.answers[i]; });
-              if (body0.exam) body0.exam.state = 'done';
-            }
-          } else {
-            (body0.exams || []).forEach(function (e) {
-              var a2 = getA(e.id);
-              if (a2) { e.state = 'done'; e.score = a2.score; e.total = a2.total; }
-            });
-          }
-          return new Response(JSON.stringify(body0), { status: rec0.status || 200, headers: { 'Content-Type': 'application/json' } });
-        }
-      }
       if (path.split('?')[0] === '/api/me' && !window.gzDemoRole()) {
         return new Response(JSON.stringify({ error: 'demo: no role selected' }), { status: 401, headers: { 'Content-Type': 'application/json' } });
       }

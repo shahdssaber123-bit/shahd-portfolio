@@ -1,0 +1,32 @@
+GigZ portrait set - Pexels License (free to use, attribution not required). Fetched 19 Dec 2026.
+Each line: file | source page | photographer | title
+
+m02.jpg | https://www.pexels.com/photo/17289427/ | Kh-ali-l i | Portrait of a Man Wearing Blue T-shirt
+m03.jpg | https://www.pexels.com/photo/37409437/ | Wolrider YURTSEVEN | Confident Man in Stylish Office Setting
+m04.jpg | https://www.pexels.com/photo/4872055/ | Gustavo Fring | Portrait of a Man at the Office
+m05.jpg | https://www.pexels.com/photo/14701466/ | Serkan Gönültaş | Portrait of a Grey Bearded Turkish Man
+m06.jpg | https://www.pexels.com/photo/13265084/ | Mehmet Ali Kaya | Face of Man with Gray Hair
+m07.jpg | https://www.pexels.com/photo/28010160/ | Eslam Mohammed Abdelmaksoud | Portrait for old man
+m08.jpg | https://www.pexels.com/photo/16724870/ | Zain Ali | Portrait of a Man Wearing a Black T-Shirt
+m09.jpg | https://www.pexels.com/photo/32613821/ | MHD WAEL ALBONNI | Young Middle Eastern Man Reading a Book Indoors
+m10.jpg | https://www.pexels.com/photo/14839444/ | Ismael Abdal Naby studio | Teenage Boy Posing in Floral Polo
+m11.jpg | https://www.pexels.com/photo/18640324/ | Best Photography | Portrait of an Arabic Man on a Street
+f01.jpg | https://www.pexels.com/photo/13195217/ | Ahsan Ovi | Portrait of a Muslim Woman Smiling in Beige Hijab
+f02.jpg | https://www.pexels.com/photo/32388357/ | M Zass | Smiling Woman in Hijab Portrait
+f03.jpg | https://www.pexels.com/photo/8154990/ | Cedric Fauntleroy | Close Up Shot of a Woman in Hijab
+f04.jpg | https://www.pexels.com/photo/6084238/ | Keira Burton | Cheerful young Arab female millennial
+f05.jpg | https://www.pexels.com/photo/6084091/ | Keira Burton | Muslim woman with laptop and notebook
+f06.jpg | https://www.pexels.com/photo/32773029/ | MD Photography | Confident Student in Classroom Setting
+f07.jpg | https://www.pexels.com/photo/10347162/ | Ron Lach | Professional Female Office Worker in Hijab
+f08.jpg | https://www.pexels.com/photo/10347518/ | Ron Lach | Woman in Hijab in Office Carrying Binders
+f09.jpg | https://www.pexels.com/photo/20450979/ | Ahmed | Woman in Hijab and White Shirt Sitting by Table
+f10.jpg | https://www.pexels.com/photo/34769114/ | Taiye Salawu | Professional Portrait of Confident Muslim Businesswoman
+f11.jpg | https://www.pexels.com/photo/18286963/ | The Oluseyi | Woman Wearing a Headscarf in Front of a Board
+f12.jpg | https://www.pexels.com/photo/8155030/ | Cedric Fauntleroy | A Happy Woman in Smart Casual Attire
+f13.jpg | https://www.pexels.com/photo/7108957/ | Tiger Lily | A Woman in Gray Hijab Using a Laptop
+f14.jpg | https://www.pexels.com/photo/32443803/ | G star Media | Smiling Female Student in Uniform Portrait
+f15.jpg | https://www.pexels.com/photo/32575244/ | Skylight Views | Graduation Ceremony Portrait of a Confident Student
+f16.jpg | https://www.pexels.com/photo/29344619/ | emad hussien | Elegant woman posing in Alexandria historic streets
+f17.jpg | https://www.pexels.com/photo/5212320/ | Max Fischer | Photo of woman standing in front of blackboard
+f18.jpg | https://www.pexels.com/photo/30775413/ | Bn Gaber | Young woman reading outdoors in Egypt
+f19.jpg | https://www.pexels.com/photo/8466704/ | Anastasia Shuraeva | A woman teaching in front of the class

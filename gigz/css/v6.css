@@ -568,3 +568,8 @@ html[data-theme="dark"] .mkt-toolbar .clear{background:rgba(190,18,60,.16); bord
 
 /* فواصل القائمة الجانبية */
 .side-nav .nav-sep{height:1px;background:var(--line-2);margin:8px 8px;}
+
+/* إنجليزي: أرقام الفواتير أعرض من العربي، فبنسمح باللف بدل القص */
+html[lang="en"] .bill-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+html[lang="en"] .bill-stats .stat3 b{white-space:normal;font-size:13px;line-height:1.15;overflow-wrap:anywhere}
+html[lang="en"] .bill-stats .stat3 span{font-size:9.5px}

@@ -37,15 +37,24 @@
     const r = await api('/api/grades');
     const rows = r.grades || [];
     if (!rows.length) {
-      return pageHead('درجاتي', 'نتايجك في كل مادة') +
+      const who0 = r.child ? (r.child.name || '').split(' ')[0] : '';
+      return pageHead(r.child ? `درجات ${who0}` : 'درجاتي', r.child ? `نتايج ${who0} في كل مادة` : 'نتايجك في كل مادة') +
         emptyState('chart', 'لسه مفيش درجات', 'أول ما تخلص امتحان أو واجب وتتصحح، الدرجة هتظهر هنا على طول.', '#/courses', 'اتفرج على الكورسات');
     }
-    return pageHead('درجاتي', `${rows.length} مادة • المعدل ${r.overall}%`) + `
+    const who = r.child ? (r.child.name || '').split(' ')[0] : '';
+    const title = r.child ? `درجات ${who}` : 'درجاتي';
+    const subs = (n) => (n === 1 ? 'مادة واحدة' : n === 2 ? 'مادتين' : n <= 10 ? `${n} مواد` : `${n} مادة`);
+    const lvl = r.overall >= 85 ? 'عالي جدًا' : r.overall >= 70 ? 'كويس' : 'محتاج تركيز شوية';
+    const heroLine = r.child ? `مستوى ${who} ${lvl}` : `مستواك ${lvl}`;
+    const heroNote = r.child
+      ? `${subs(rows.length)} مسجلة. أضعف مادة هي اللي محتاجة شغل الأول.`
+      : `${subs(rows.length)} مسجلة. ركّز على أضعف مادة الأول وهتلاقي فرق كبير.`;
+    return pageHead(title, `${subs(rows.length)} • المعدل ${r.overall}%`) + `
       <div class="grade-hero">
         <div class="grade-ring">${donutSvg(r.overall, 128)}<div class="grade-ring-txt"><b>${r.overall}%</b><small>المعدل</small></div></div>
         <div class="grade-hero-txt">
-          <h3>${r.overall >= 85 ? 'مستواك عالي جدًا' : r.overall >= 70 ? 'مستواك كويس' : 'لسه في فرصة تطلع'}</h3>
-          <p>${rows.length} مادة مسجلة. ركّز على أضعف مادة الأول وهتلاقي فرق كبير.</p>
+          <h3>${heroLine}</h3>
+          <p>${heroNote}</p>
         </div>
       </div>
       <div class="stack">
@@ -184,16 +193,19 @@
   async function viewProfile() {
     const r = await api('/api/me');
     const u = r.user || state.user || {};
+    let cards = [];
+    try { cards = (await api('/api/me/stats')).cards || []; } catch (e) {}
     return pageHead('ملفي الشخصي', 'بياناتك وحسابك') + `
       <div class="card profile-card">
-        <img src="${avatarFor(null, u.role)}" alt="" style="width:64px;height:64px;border-radius:18px">
+        <img src="${avatarFor(u.id, u.role, u.name, u.photo)}" alt="" style="width:64px;height:64px;border-radius:18px">
         <div><b>${esc(u.name || '')}</b><small>${esc(u.email || '')}</small></div>
         <span class="pill blue">${esc(ROLE_AR[u.role] || u.role || '')}</span>
       </div>
+      ${cards.length ? `<div class="statrow${cards.length === 3 ? ' three' : ''}">${cards.map((c) => `<a class="stat3" href="#${esc(c.href || '/')}" style="text-decoration:none"><b dir="ltr" style="unicode-bidi:isolate">${esc(String(c.value))}${esc(c.suffix || '')}</b><span>${esc((window.gzIsEn && window.gzIsEn() && c.labelEn) ? c.labelEn : c.label)}</span></a>`).join('')}</div>` : ''}
       <form class="card form-stack" data-form="profile">
         <div class="field"><label>الاسم</label><input name="name" value="${esc(u.name || '')}" required></div>
         <div class="field"><label>البريد الإلكتروني</label><input value="${esc(u.email || '')}" disabled></div>
-        <div class="field"><label>رقم الموبايل</label><input name="phone" value="${esc(u.phone || '')}" placeholder="01xxxxxxxxx"></div>
+        <div class="field"><label>رقم الموبايل</label><input name="phone" value="${esc(u.phone || '')}" placeholder="01xxxxxxxxx" dir="ltr" style="text-align:right"></div>
         <button class="btn full" type="submit">${icon('check')} حفظ التعديلات</button>
       </form>
       <form class="card form-stack" data-form="password">
@@ -433,7 +445,7 @@
         <div class="card-head"><h3>${icon('user')} أحدث المستخدمين</h3><a class="link" href="#/users">الكل</a></div>
         <div class="rec-list">
           ${users.slice(0, 6).map((u) => `<a class="record" href="#/users">
-            <img class="rec-av-img" src="${avatarFor(u.id, u.role)}" alt="">
+            <img class="rec-av-img" src="${avatarFor(u.id, u.role, u.name, u.photo)}" alt="">
             <span class="record__main">
               <span class="record__name">${esc(u.name)}</span>
               <span class="record__meta">${esc(u.email)}</span>
@@ -471,7 +483,7 @@
       <div class="filters" id="userChips">${chip('', 'الكل')}${chip('student', 'طلاب')}${chip('teacher', 'مدرسين')}${chip('parent', 'أولياء أمور')}${chip('admin', 'أدمن')}</div>
       <div class="rec-list card">
         ${d.users.map((u) => `<div class="record user-record">
-          <img class="rec-av-img" src="${avatarFor(u.id, u.role)}" alt="">
+          <img class="rec-av-img" src="${avatarFor(u.id, u.role, u.name, u.photo)}" alt="">
           <span class="record__main">
             <span class="record__name">${esc(u.name)}</span>
             <span class="record__meta">${esc(u.email)}</span>

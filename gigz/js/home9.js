@@ -76,20 +76,25 @@
     const LANG = (localStorage.getItem('gz-lang') || 'ar');
     const EN = LANG === 'en';
     const datePill = new Date().toLocaleDateString(EN ? 'en-GB' : 'ar-EG-u-nu-latn', { weekday: 'long', day: 'numeric', month: 'long' });
-    const dueTxt = due ? (EN ? ' \u00b7 ' + due + (due === 1 ? ' assignment due' : ' assignments due') : ' \u00b7 \u0639\u0646\u062f\u0643 ' + due + ' \u0648\u0627\u062c\u0628 \u0645\u0633\u062a\u062d\u0642') : '';
+    /* العربي بالمطابقة الصح: واجب / واجبين / واجبات / واجب */
+    const dueAr = due === 1 ? '\u0639\u0646\u062f\u0643 \u0648\u0627\u062c\u0628 \u0645\u0633\u062a\u062d\u0642'
+      : due === 2 ? '\u0639\u0646\u062f\u0643 \u0648\u0627\u062c\u0628\u064a\u0646 \u0645\u0633\u062a\u062d\u0642\u064a\u0646'
+      : due <= 10 ? '\u0639\u0646\u062f\u0643 ' + due + ' \u0648\u0627\u062c\u0628\u0627\u062a \u0645\u0633\u062a\u062d\u0642\u0629'
+      : '\u0639\u0646\u062f\u0643 ' + due + ' \u0648\u0627\u062c\u0628 \u0645\u0633\u062a\u062d\u0642';
+    const dueTxt = due ? (EN ? ' \u00b7 ' + due + (due === 1 ? ' assignment due' : ' assignments due') : ' \u00b7 ' + dueAr) : '';
     const latestAnn = (ann.announcements || [])[0];
 
     return `<div class="v9">
       <header class="v9-head">
         <div>
           <h1>أهلًا ${esc(first)}</h1>
-          <div class="sub">${esc(datePill)}${dueTxt}</div>
+          <div class="sub"><span>${esc(datePill)}</span>${dueTxt}</div>
         </div>
         ${d.streak ? `<span class="v9-chip"><i>●</i> ${V(d.streak)} يوم متواصل</span>` : ''}
       </header>
 
       <a class="v9-hero" href="${heroCourse ? '#/course/' + heroCourse.id : '#/courses'}">
-        <span class="v9-hero__art" aria-hidden="true"></span>
+        <img class="v9-hero__img" src="${heroCourse ? photoFor(heroCourse) : 'img/c/classroom.jpg'}" alt="">
         <span class="v9-hero__scrim"></span>
         <div class="v9-hero__in">
           <span class="v9-kicker">${heroKicker}</span>

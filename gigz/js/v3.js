@@ -221,14 +221,16 @@ async function viewExams() {
   const d = await api('/api/exams');
   return `
   <div class="home-head">
-    <div><h1>امتحاناتي</h1><p>امتحانات بيحددها المدرس بنفسه — وتصحح فورًا</p></div>
-    <div class="home-date">متوسط نتايجك: ${d.stats.avg}%</div>
+    <div><h1>${state.user.role === 'admin' ? 'امتحانات المنصة' : 'امتحاناتي'}</h1><p>${state.user.role === 'admin' ? 'كل الامتحانات اللي المدرسين نزّلوها على المنصة' : 'امتحانات بيحددها المدرس بنفسه — وتصحح فورًا'}</p></div>
+    <div class="home-date">${state.user.role === 'admin' ? `إجمالي ${d.stats.total}` : `متوسط نتايجك: ${d.stats.avg}%`}</div>
   </div>
   <div class="statrow">
     <div class="stat3"><b>${d.stats.total}</b><span>إجمالي الامتحانات</span></div>
     <div class="stat3"><b>${d.stats.open}</b><span>متاح الآن</span></div>
     <div class="stat3"><b>${d.stats.soon}</b><span>قادم</span></div>
-    <div class="stat3"><b>${d.stats.done}</b><span>تم تسليمه</span></div>
+    ${state.user.role === 'admin'
+      ? `<div class="stat3"><b>${d.stats.ended || 0}</b><span>انتهى</span></div>`
+      : `<div class="stat3"><b>${d.stats.done}</b><span>تم تسليمه</span></div>`}
   </div>
   <div class="home-grid two">
     ${d.exams.map((e) => `
@@ -236,7 +238,7 @@ async function viewExams() {
         <div class="ec-head">
           <div class="ec-title">
             <h3>${mt(e.title)}</h3>
-            <div class="ec-sub">${esc(e.subject || '')}${e.teacher ? ' · ' + esc(e.teacher) : ''}</div>
+            <div class="ec-sub"><span>${esc(e.subject || '')}</span>${e.teacher ? ' · ' + esc(e.teacher) : ''}</div>
           </div>
           ${examStatePill(e)}
         </div>
@@ -843,15 +845,15 @@ function paintMobileNav() {
 async function viewMore() {
   const role = state.user.role;
   const links = {
-    student: [['/courses', 'book', 'السوق التعليمي'], ['/sessions', 'video', 'الحصص المباشرة'], ['/assignments', 'clipboard', 'الواجبات'], ['/exams', 'clipboard', 'امتحاناتي'], ['/messages', 'mail', 'المحادثات'], ['/planner', 'calendar', 'خطة المذاكرة'], ['/quiz', 'flame', 'اختبر نفسك'], ['/attendance', 'check', 'سجل الحضور'], ['/grades', 'chart', 'درجاتي'], ['/teachers', 'users', 'المدرسين'], ['/link', 'users', 'ربط ولي الأمر'], ['/plans', 'crown', 'الاشتراك'], ['/billing', 'wallet', 'الفواتير'], ['/profile', 'user', 'ملفي'], ['/settings', 'settings', 'الإعدادات']],
-    teacher: [['/teacher', 'home', 'لوحتي'], ['/manage', 'book', 'كورساتي'], ['/teacher-exams', 'clipboard', 'امتحاناتي'], ['/assignments', 'clipboard', 'الواجبات'], ['/admin-tools', 'grid', 'إدارة المحتوى'], ['/messages', 'mail', 'المحادثات'], ['/courses', 'book', 'السوق'], ['/profile', 'user', 'ملفي'], ['/settings', 'settings', 'الإعدادات']],
-    parent: [['/monitor', 'users', 'متابعة الأبناء'], ['/messages', 'mail', 'المحادثات'], ['/courses', 'book', 'السوق التعليمي'], ['/plans', 'crown', 'الاشتراك'], ['/grades', 'chart', 'التقارير'], ['/profile', 'user', 'ملفي'], ['/settings', 'settings', 'الإعدادات']],
-    admin: [['/admin', 'home', 'لوحة الإدارة'], ['/users', 'users', 'المستخدمون'], ['/manage', 'book', 'الكورسات'], ['/admin-tools', 'grid', 'إدارة المحتوى'], ['/messages', 'mail', 'المحادثات'], ['/exams', 'clipboard', 'الامتحانات'], ['/courses', 'book', 'السوق'], ['/profile', 'user', 'ملفي'], ['/settings', 'settings', 'الإعدادات']],
+    student: [['/courses', 'book', 'السوق التعليمي', 'كل الكورسات'], ['/sessions', 'video', 'الحصص المباشرة', 'الجاية والفاتت'], ['/assignments', 'clipboard', 'الواجبات', 'المطلوب وتسليمك'], ['/exams', 'clipboard', 'امتحاناتي', 'المواعيد والنتايج'], ['/messages', 'mail', 'المحادثات', 'كلامك مع المدرسين'], ['/planner', 'calendar', 'خطة المذاكرة', 'مهامك اليومية'], ['/quiz', 'flame', 'اختبر نفسك', 'أسئلة سريعة'], ['/attendance', 'check', 'سجل الحضور', 'حضورك في الحصص'], ['/grades', 'chart', 'درجاتي', 'نتايجك بكل مادة'], ['/teachers', 'users', 'المدرسين', 'اختار مدرسك'], ['/link', 'users', 'ربط ولي الأمر', 'كود لولي أمرك'], ['/plans', 'crown', 'الاشتراك', 'الخطط والأسعار'], ['/billing', 'wallet', 'الفواتير', 'مدفوعاتك'], ['/profile', 'user', 'ملفي', 'بياناتك وحسابك'], ['/settings', 'settings', 'الإعدادات', 'التنبيهات وكلمة السر']],
+    teacher: [['/teacher', 'home', 'لوحتي', 'ملخص يومك'], ['/manage', 'book', 'كورساتي', 'اللي بتنزلها'], ['/teacher-exams', 'clipboard', 'امتحاناتي', 'اللي نزّلتها'], ['/assignments', 'clipboard', 'الواجبات', 'تسليم الطلبة'], ['/admin-tools', 'grid', 'إدارة المحتوى', 'إضافة المحتوى'], ['/messages', 'mail', 'المحادثات', 'كلامك مع الطلبة'], ['/courses', 'book', 'السوق', 'كل الكورسات'], ['/profile', 'user', 'ملفي', 'بياناتك وحسابك'], ['/settings', 'settings', 'الإعدادات', 'التنبيهات وكلمة السر']],
+    parent: [['/monitor', 'users', 'متابعة الأبناء', 'حضور ودرجات'], ['/messages', 'mail', 'المحادثات', 'كلامك مع المدرسين'], ['/courses', 'book', 'السوق التعليمي', 'كورسات تناسب ابنك'], ['/plans', 'crown', 'الاشتراك', 'الخطط والأسعار'], ['/grades', 'chart', 'التقارير', 'درجات ابنك'], ['/profile', 'user', 'ملفي', 'بياناتك وحسابك'], ['/settings', 'settings', 'الإعدادات', 'التنبيهات وكلمة السر']],
+    admin: [['/admin', 'home', 'لوحة الإدارة', 'أرقام المنصة'], ['/users', 'users', 'المستخدمون', 'الحسابات والأدوار'], ['/manage', 'book', 'الكورسات', 'إدارة الكورسات'], ['/admin-tools', 'grid', 'إدارة المحتوى', 'إضافة وتعديل'], ['/messages', 'mail', 'المحادثات', 'كل المحادثات'], ['/exams', 'clipboard', 'الامتحانات', 'امتحانات المنصة'], ['/courses', 'book', 'السوق', 'واجهة السوق'], ['/profile', 'user', 'ملفي', 'بياناتك وحسابك'], ['/settings', 'settings', 'الإعدادات', 'التنبيهات وكلمة السر']],
   }[role] || [];
   return `
   <div class="home-head"><div><h1>كل الصفحات</h1><p>وصول سريع لكل حاجة في حسابك</p></div></div>
   <div class="pgrid" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr))">
-    ${links.map(([href, ic, label]) => `<a class="tile3" href="#${href}" style="flex-direction:row;align-items:center;gap:12px"><span class="ic">${icon(ic)}</span><b>${esc(label)}</b></a>`).join('')}
+    ${links.map(([href, ic, label, sub]) => `<a class="tile3" href="#${href}" style="flex-direction:row;align-items:center;gap:12px"><span class="ic">${icon(ic)}</span><span style="display:flex;flex-direction:column;gap:2px;min-width:0"><b>${esc(label)}</b><small style="font-size:10.5px;color:var(--muted);line-height:1.4">${esc(sub || '')}</small></span></a>`).join('')}
   </div>`;
 }
 

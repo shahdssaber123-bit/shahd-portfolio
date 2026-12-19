@@ -50,7 +50,7 @@
     <div class="bill-stats">
       <div class="stat3"><b>${egp(d.totals.paidThisYear)}</b><span>مدفوع السنة دي</span></div>
       <div class="stat3"><b>${d.totals.count}</b><span>إيصال متاح</span></div>
-      <div class="stat3"><b>${d.payments[0] ? dtShort(d.payments[0].createdAt) : '—'}</b><span>آخر عملية</span></div>
+      <div class="stat3"><b>${d.payments[0] ? egp(d.payments[0].amount) : '—'}</b><span>آخر عملية</span></div>
     </div>
     <div class="sec">
       <div class="sec-head"><h2>الإيصالات</h2><span style="font-size:11.5px;color:var(--muted)">اضغط PDF لتحميل الإيصال</span></div>

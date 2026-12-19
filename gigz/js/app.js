@@ -23,14 +23,36 @@ async function api(path, { method = 'GET', body } = {}) {
 }
 
 /* --------------------------- أدوات UI --------------------------- */
-/* صور شخصية حقيقية (بدل الأفاتار المرسوم) */
-const ROLE_PORTRAIT = { student: '01', teacher: '02', admin: '03', parent: '05' };
-window.avatarFor = function (id, role) {
-  if (id == null && role && ROLE_PORTRAIT[role]) return 'img/p/' + ROLE_PORTRAIT[role] + '.jpg';
-  const s = String(id == null ? (role || 'x') : id);
+/* صور شخصية حقيقية (بدل الأفاتار المرسوم) — الاسم لازم يطابق الصورة:
+   الرجالة من مجموعة رجالة والبنات من مجموعة بنات، والاسامي المعروفة ليها صورة محددة */
+const FEMALE_FIRST = new Set(['سارة','مريم','نور','سلمى','حبيبة','جنى','ملك','رهف','ليلى','هنا','دعاء','أمنية','شهد','روان','إسراء','بسملة','فرح','مي','جميلة','لمار','سجى','حلا','غادة','ندى','هند','منى','هبة','نهى','ياسمين','دينا','فاطمة','عائشة','مروة','أمل','إيمان']);
+/* الصور بتيجي من السيرفر في user.photo، ودي احتياطي لو الكائن مش فيه صورة. */
+const FEMALE_POOL = [1,2,3,5,6,7,8,9,10,11,12,13,14,15,16,17].map((n) => 'img/pp/f' + String(n).padStart(2, '0') + '.jpg');
+const MALE_POOL = ['m01','m02','m03','m05','m12','m13','m14','m15','m18','m19','m20','m21','m22','m24','m25','m26'].map((t) => 'img/pp/' + t + '.jpg');
+const PORTRAIT_BY_NAME = {
+  'سارة سامي فتحي': 'img/pp/f01.jpg',
+  'شهد صابر': 'img/pp/f02.jpg',
+  'سامي فتحي': 'img/pp/m23.jpg',
+  'محمد صلاح عبد الحميد': 'img/pp/m03.jpg',
+};
+const ROLE_PORTRAIT = { student: 'img/pp/f01.jpg', teacher: 'img/pp/m03.jpg', admin: 'img/pp/f02.jpg', parent: 'img/pp/m23.jpg' };
+function hashStr(s) {
   let h = 2166136261;
   for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
-  return 'img/p/' + String((h % 10) + 1).padStart(2, '0') + '.jpg';
+  return h;
+}
+window.avatarFor = function (id, role, name, photo) {
+  if (photo) return photo;
+  const nm = String(name || '').trim();
+  if (nm && PORTRAIT_BY_NAME[nm]) return PORTRAIT_BY_NAME[nm];
+  const first = nm.split(/\s+/)[0];
+  if (first) {
+    const pool = FEMALE_FIRST.has(first) ? FEMALE_POOL : MALE_POOL;
+    return pool[hashStr(nm + '|' + (id == null ? '' : id)) % pool.length];
+  }
+  if (id == null && role && ROLE_PORTRAIT[role]) return ROLE_PORTRAIT[role];
+  const pool = role === 'parent' || role === 'teacher' || role === 'admin' ? MALE_POOL : FEMALE_POOL;
+  return pool[hashStr(String(id)) % pool.length];
 };
 
 const TOAST_EMOJI = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{1F3FB}-\u{1F3FF}\u{2049}\u{203C}]/gu;
@@ -518,7 +540,7 @@ async function viewAssignments() {
 async function viewGrades() {
   const d = await api('/api/grades');
   return `<div style="display:flex;flex-direction:column;gap:14px">
-    <div class="page-head"><div><h2>درجاتي</h2><p>نتائجك ومستواك في كل مادة.</p></div></div>
+    <div class="page-head"><div><h2>${d.child ? 'درجات ' + esc((d.child.name || '').split(' ')[0]) : 'درجاتي'}</h2><p>${d.child ? 'نتائج ' + esc((d.child.name || '').split(' ')[0]) + ' في كل مادة.' : 'نتائجك ومستواك في كل مادة.'}</p></div></div>
     <div style="display:grid;grid-template-columns:280px minmax(0,1fr);gap:14px">
       <div class="card" style="display:flex;flex-direction:column;align-items:center;gap:6px;justify-content:center">
         <div class="donut">${donutSvg(d.overall)}<div class="val">${d.overall}%<small>المتوسط العام</small></div></div>
@@ -1476,10 +1498,30 @@ async function viewPlanner() {
 /* ------------------------- الاختبارات ------------------------- */
 async function viewQuiz() {
   if (!state.subjects.length) state.subjects = (await api('/api/subjects')).subjects;
+  let sum = { subjects: [], attempts: [], taken: 0, avg: 0 };
+  try { sum = await api('/api/quiz/summary'); } catch (e) {}
+  const withQ = (sum.subjects || []).filter((s) => s.n > 0);
+  const chips = withQ.length ? withQ : (sum.subjects || []);
   return `<div style="display:flex;flex-direction:column;gap:14px">
     <div class="page-head"><div><h2>اختبر نفسك</h2><p>5 أسئلة سريعة على أي مادة، وتصحيح فوري مع الشرح.</p></div></div>
-    <div class="filters">${state.subjects.map((s) => `<button class="chip-btn" data-quiz-subject="${s.id}">${esc(s.name)}</button>`).join('')}</div>
-    <div id="quizArea"><div class="card empty">${icon('clipboard')} اختار مادة عشان نبدأ</div></div>
+    <div class="statrow three">
+      <div class="stat3"><b>${sum.taken || 0}</b><span>اختبار خلصته</span></div>
+      <div class="stat3"><b>${sum.avg || 0}%</b><span>متوسط نتيجتك</span></div>
+      <div class="stat3"><b>${chips.length}</b><span>مادة فيها أسئلة</span></div>
+    </div>
+    <div class="filters">${chips.map((s) => `<button class="chip-btn" data-quiz-subject="${s.id}">${esc(s.name)}${s.n ? ` · ${s.n}` : ''}</button>`).join('')}</div>
+    <div id="quizArea"><div class="muted-sm" style="text-align:center;padding:4px 0">اختار مادة من فوق عشان نبدأ 5 أسئلة</div></div>
+    ${(sum.attempts || []).length ? `<div class="card">
+      <div class="card-head"><h3>${icon('chart')} آخر محاولاتك</h3></div>
+      <div class="stack">
+        ${sum.attempts.map((a) => {
+          const p = a.total ? Math.round((a.correct / a.total) * 100) : 0;
+          return `<div class="today-item"><span class="today-dot" style="background:${p >= 85 ? 'var(--green)' : p >= 60 ? 'var(--blue)' : 'var(--red)'}"></span>
+            <div><b>${esc(a.subject || 'اختبار')}</b><small>${a.correct}/${a.total} • ${esc(okDate(a.created_at) ? fmtDateTime(a.created_at) : '')}</small></div>
+            <span class="pill ${p >= 85 ? 'green' : p >= 60 ? 'blue' : 'red'}">${p}%</span></div>`;
+        }).join('')}
+      </div>
+    </div>` : ''}
   </div>`;
 }
 
@@ -1534,8 +1576,19 @@ async function startQuiz(subjectId) {
 async function viewAttendance() {
   const d = await api('/api/attendance');
   const pill = (s) => s === 'present' ? '<span class="pill green">حضر</span>' : s === 'late' ? '<span class="pill amber">تأخر</span>' : '<span class="pill red">غاب</span>';
+  const total = d.records.length;
+  const present = d.records.filter((r) => r.status === 'present').length;
+  const late = d.records.filter((r) => r.status === 'late').length;
+  const absent = d.records.filter((r) => r.status === 'absent').length;
+  const rate = total ? Math.round(((present + late * 0.5) / total) * 100) : 0;
   return `<div style="display:flex;flex-direction:column;gap:14px">
-    <div class="page-head"><div><h2>سجل الحضور</h2><p>${d.records.length} حصة مسجلة.</p></div></div>
+    <div class="page-head"><div><h2>سجل الحضور</h2><p>${total} حصة مسجلة.</p></div></div>
+    <div class="statrow">
+      <div class="stat3"><b>${rate}%</b><span>نسبة الحضور</span></div>
+      <div class="stat3"><b>${present}</b><span>حضر</span></div>
+      <div class="stat3"><b>${late}</b><span>تأخر</span></div>
+      <div class="stat3"><b>${absent}</b><span>غاب</span></div>
+    </div>
     <div class="card"><table class="table"><thead><tr><th>الحصة</th><th>الكورس</th><th>التاريخ</th><th>الحالة</th></tr></thead>
     <tbody>${d.records.map((r) => `<tr><td><b>${esc(r.title)}</b></td><td>${esc(r.course || '')}</td>
       <td style="font-size:11.5px;color:#6f7f9c">${esc(fmtDateTime(r.startsAt))}</td><td>${pill(r.status)}</td></tr>`).join('') || '<tr><td colspan="4" class="empty">مفيش سجلات</td></tr>'}</tbody></table></div>

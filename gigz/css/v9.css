@@ -522,8 +522,8 @@ html[data-theme="dark"] .shufla-fab .icon{color:#06231A!important}
 .shufla-fab .icon{color:var(--accent)!important}
 html[data-theme="dark"] .shufla-fab .icon{color:#06231A!important}
 
-/* no tinted hero cards anywhere in content */
-#view [class*="hero"]:not(.v9-hero):not([class*="v9-hero"]):not(.course-hero){background:var(--card)!important;background-image:none!important;
+/* no tinted hero cards anywhere in content — real hero CONTAINERS only, never their children */
+#view .hero,#view .hero3,#view .parent-hero,#view .grade-hero{background:var(--card)!important;background-image:none!important;
   border:1px solid var(--line)!important;box-shadow:none!important}
 
 /* dark mode: leftover white rows */
@@ -553,11 +553,8 @@ html[data-theme="dark"] body .badge.gold,html[data-theme="dark"] body .badge.war
   background:rgba(255,255,255,.16)!important;color:#fff!important;
 }
 
-/* fix: the hero rule above was hitting .v9-hero__scrim and painting it white */
-#view [class*="hero"]:not(.v9-hero):not([class*="v9-hero"]):not(.course-hero){
-  background:var(--card)!important;background-image:none!important;
-  border:1px solid var(--line)!important;box-shadow:none!important;
-}
+/* removed: the old [class*="hero"] attribute rule also painted .v9-hero__scrim white and
+   drew a stray 1px box around .grade-hero-txt; the container-scoped rule above replaces it */
 .v9-hero__scrim{background:linear-gradient(180deg,rgba(6,8,6,.10) 0%,rgba(6,8,6,.55) 55%,rgba(6,8,6,.82) 100%)!important;border:0!important}
 .v9-hero__img{border:0!important;background:none!important}
 
@@ -691,7 +688,13 @@ html[data-theme="dark"] .q-head .q-pts { background: #16211C; }
 /* رقم واحد بشكل واحد في أي صف: نفس الوزن ونفس شكل الأرقام */
 .num { color: var(--ink); font-weight: 700; font-variant-numeric: lining-nums tabular-nums; }
 
-/* demo: no English toggle until the translation is complete */
-#langBtn{display:none !important}
+/* chips wrap instead of clipping at the edge */
+@media (max-width: 900px) {
+  .cat-strip { flex-wrap: wrap !important; overflow: visible !important; row-gap: 8px !important; }
+  .cat-strip > * { flex: 0 0 auto !important; }
+}
+
+/* صف إحصاءات بثلاث خلايا: ٣ أعمدة على الموبايل بدل ٢+١ */
+.statrow.three{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 /* demo: dark mode is not finished on several surfaces, so the demo ships light only */
 #themeBtn{display:none !important}

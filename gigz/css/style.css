@@ -15,7 +15,7 @@
   --blue: #2f6bff;
   --blue-2: #1b4fd8;
   --yellow: #ffc72c;
-  --purple: #0F6B4F;
+  --purple: #7c4dff;
   --teal: #12b8a6;
   --orange: #f5a524;
   --green: #22c55e;
@@ -269,11 +269,11 @@ img, svg { display: block; max-width: 100%; }
 .qtile .qi { width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; }
 .qtile .qi .icon { width: 21px; height: 21px; color: #fff; }
 .qtile b { font-size: 11.5px; font-weight: 700; color: var(--ink-2); white-space: nowrap; }
-.qi.purple { background: linear-gradient(150deg, #12795A, #0F6B4F); box-shadow: 0 8px 16px rgba(15,107,79,.18); }
+.qi.purple { background: linear-gradient(150deg, #9d7bff, #6a3df5); box-shadow: 0 8px 16px rgba(124, 77, 255, .3); }
 .qi.teal   { background: linear-gradient(150deg, #3ee0c9, #0fa998); box-shadow: 0 8px 16px rgba(18, 184, 166, .3); }
 .qi.orange { background: linear-gradient(150deg, #ffc078, #f59e0b); box-shadow: 0 8px 16px rgba(245, 165, 36, .3); }
 .qi.blue   { background: linear-gradient(150deg, #6f9dff, #2f6bff); box-shadow: 0 8px 16px rgba(47, 107, 255, .3); }
-.qi.violet { background: linear-gradient(150deg, #12795A, #0F6B4F); box-shadow: 0 8px 16px rgba(15,107,79,.18); }
+.qi.violet { background: linear-gradient(150deg, #b08bff, #7c4dff); box-shadow: 0 8px 16px rgba(124, 77, 255, .3); }
 .qi.green  { background: linear-gradient(150deg, #6ee7a8, #16a34a); box-shadow: 0 8px 16px rgba(34, 197, 94, .3); }
 
 .qtile.wide {
@@ -310,7 +310,7 @@ img, svg { display: block; max-width: 100%; }
 /* ---------- مساعدك الذكي ---------- */
 .assistant {
   position: relative; overflow: hidden; color: #fff;
-  background: radial-gradient(120% 90% at 20% 0%, #9b7bff 0%, #0F6B4F 40%, #5a2fe0 100%);
+  background: radial-gradient(120% 90% at 20% 0%, #9b7bff 0%, #7c4dff 40%, #5a2fe0 100%);
   border: 0;
   display: flex; flex-direction: column;
   padding: 14px 14px 12px;
@@ -340,7 +340,7 @@ img, svg { display: block; max-width: 100%; }
 .assistant .ask input::placeholder { color: #d9ccff; }
 .assistant .ask button {
   width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center;
-  background: #fff; color: #0F6B4F; flex: none;
+  background: #fff; color: #6a3df5; flex: none;
 }
 .assistant .ask button .icon { width: 14px; height: 14px; }
 
@@ -377,7 +377,7 @@ img, svg { display: block; max-width: 100%; }
 .session-when .icon { width: 13px; height: 13px; color: var(--blue); }
 .btn-purple {
   width: 100%; padding: 8px; border-radius: 10px;
-  background: linear-gradient(90deg, #8b5cff, #0F6B4F); color: #fff;
+  background: linear-gradient(90deg, #8b5cff, #6a3df5); color: #fff;
   font-size: 11.5px; font-weight: 700;
   display: flex; align-items: center; justify-content: center; gap: 5px;
   box-shadow: 0 10px 20px rgba(124, 77, 255, .28);
@@ -798,7 +798,7 @@ body {
 }
 .kpi::after { content: ""; position: absolute; inset-inline-start: 0; top: 0; bottom: 0; width: 4px; }
 .kpi-blue::after { background: linear-gradient(#3b6cff, #2a4fe0); }
-.kpi-violet::after { background: linear-gradient(#12795A, #0F6B4F); }
+.kpi-violet::after { background: linear-gradient(#9d7bff, #6a3df5); }
 .kpi-amber::after { background: linear-gradient(#ffd166, #f59e0b); }
 .kpi-green::after { background: linear-gradient(#3ee0c9, #0f9e5e); }
 .kpi-teal::after { background: linear-gradient(#3ee0c9, #0f8f86); }
@@ -806,7 +806,7 @@ body {
   width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
   background: #f2f5fd; color: #3b6cff; flex: none;
 }
-.kpi-violet .kpi-ic { background: #f4efff; color: #0F6B4F; }
+.kpi-violet .kpi-ic { background: #f4efff; color: #6a3df5; }
 .kpi-amber .kpi-ic { background: #fff6e2; color: #c98a00; }
 .kpi-green .kpi-ic, .kpi-teal .kpi-ic { background: #e7fbf6; color: #0f9e8a; }
 .kpi-body b { display: block; font-size: 19px; font-weight: 800; line-height: 1.2; }
