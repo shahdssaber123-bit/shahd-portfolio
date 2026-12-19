@@ -2061,3 +2061,11 @@ section[id],section[id] .shead,section[id] h2{scroll-margin-top:calc(var(--nav-h
 @media (prefers-reduced-motion:reduce){
   .hero.is-in .hero__figure .hero__backword>span{animation:none!important;opacity:1!important}
 }
+
+/* mobile hero: keep the crimson wordmark inside the visible viewport */
+@media (max-width:899px){
+  .hero__figure .hero__backword{font-size:clamp(58px,25vw,140px)}
+}
+
+/* hero portrait: the crimson wordmark reads through her (his 18:36 note) */
+.hero__figure img{opacity:.68}
