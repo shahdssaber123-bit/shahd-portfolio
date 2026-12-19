@@ -439,3 +439,8 @@ h2{font-size:clamp(1.9rem,4vw,3.1rem);line-height:1;letter-spacing:-.038em;font-
   .strip,.head,.menu,.lb,.credits,.preview{display:none !important}
   .contact{background:#fff;color:#000}
 }
+
+/* ---------- portrait (practice) ---------- */
+.portrait{margin:26px 0 0;max-width:300px}
+.portrait img{display:block;width:100%;height:auto}
+.portrait figcaption{margin-top:10px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
