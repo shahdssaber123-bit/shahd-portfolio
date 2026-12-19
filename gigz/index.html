@@ -29,6 +29,11 @@
 .lp-auth-task { text-align: center; color: var(--ink); font-size: 13px; font-weight: 600;
   line-height: 1.7; margin: -4px 0 16px; }
 
+/* demo accounts: clear space under the دخول button, no admin row */
+.lp-demo-creds { margin-top: 20px; }
+.lp-demo-creds > b { display: block; margin-bottom: 9px; }
+.lp-demo-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; }
+
 @media (max-width: 980px) {
   .lp-hero-copy h1 { font-size: 32px; line-height: 1.25; }
   .lp-hero-copy p { font-size: 14.5px; max-width: 520px; }
@@ -253,7 +258,6 @@
           <button type="button" data-demo="student">طالب · student@gigz.app</button>
           <button type="button" data-demo="teacher">مدرس · teacher@gigz.app</button>
           <button type="button" data-demo="parent">ولي أمر · parent@gigz.app</button>
-          <button type="button" data-demo="admin">إدارة · admin@gigz.app</button>
         </div>
         <small>كلمة المرور للحسابات التجريبية: Gigz#2026</small>
       </div>
