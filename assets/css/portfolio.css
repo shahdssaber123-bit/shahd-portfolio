@@ -2083,3 +2083,7 @@ section[id],section[id] .shead,section[id] h2{scroll-margin-top:calc(var(--nav-h
   .hero__figure{position:relative!important;height:min(46vh,392px)!important;margin:0 auto 0!important}
   .hero__figure img{position:absolute!important;left:50%!important;bottom:0!important;transform:translateX(-50%)!important}
 }
+/* v6: actually smaller — the earlier `.hero .hero__figure` rule wins on specificity, so match it */
+@media (max-width:899px){
+  .hero .hero__figure{height:clamp(250px,34vh,300px)!important}
+}
