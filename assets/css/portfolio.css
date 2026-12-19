@@ -2030,12 +2030,12 @@ section[id],section[id] .shead,section[id] h2{scroll-margin-top:calc(var(--nav-h
 
 /* hero: illustrated portrait cut out on the page itself — no arch, no frame, no panel */
 .hero__figure{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important;aspect-ratio:auto!important}
-.hero__figure img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:50% 100%!important;mix-blend-mode:normal!important;-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,0) 0,rgba(0,0,0,.7) 3px,rgba(0,0,0,.92) 10px,rgba(0,0,0,.985) 22px,#000 34px)!important;mask-image:linear-gradient(to top,rgba(0,0,0,0) 0,rgba(0,0,0,.7) 3px,rgba(0,0,0,.92) 10px,rgba(0,0,0,.985) 22px,#000 34px)!important;filter:drop-shadow(0 16px 26px rgba(74,28,20,.13))!important}
+.hero__figure img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:50% 100%!important;mix-blend-mode:normal!important;-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,0) 0,rgba(0,0,0,.62) 4px,rgba(0,0,0,.9) 9px,#000 15px)!important;mask-image:linear-gradient(to top,rgba(0,0,0,0) 0,rgba(0,0,0,.62) 4px,rgba(0,0,0,.9) 9px,#000 15px)!important;filter:drop-shadow(0 16px 26px rgba(74,28,20,.13))!important}
 @media (min-width:900px){
-  .hero .hero__figure{height:min(clamp(360px,56vh,600px),calc(100svh - 379px))!important;width:auto!important;aspect-ratio:339/1113!important;left:50%!important;right:auto!important;bottom:59px!important;margin:0!important;display:block!important;transform:translateX(-50%)!important}
+  .hero .hero__figure{height:min(clamp(360px,56vh,600px),calc(100svh - 397px))!important;width:auto!important;aspect-ratio:339/1231!important;left:50%!important;right:auto!important;bottom:77px!important;margin:0!important;display:block!important;transform:translateX(-50%)!important}
 }
 @media (max-width:899px){
-  .hero .hero__figure{height:clamp(250px,36vh,350px)!important;width:auto!important;aspect-ratio:339/1113!important;margin:4px auto 10px!important;justify-self:center!important;display:block!important;left:auto!important;right:auto!important;transform:none!important}
+  .hero .hero__figure{height:clamp(250px,36vh,350px)!important;width:auto!important;aspect-ratio:339/1231!important;margin:4px auto 10px!important;justify-self:center!important;display:block!important;left:auto!important;right:auto!important;transform:none!important}
 }
 @media (max-width:600px){
   .hero .hero__figure{height:clamp(280px,42vh,390px)!important;width:auto!important}
@@ -2043,15 +2043,21 @@ section[id],section[id] .shead,section[id] h2{scroll-margin-top:calc(var(--nav-h
 
 /* hero backdrop wordmark: "Shah" over "Shah" in crimson, behind the figure, sized off the figure box */
 .hero__figure{container-type:size}
-.hero__figure .hero__backword{position:absolute;left:50%;bottom:5%;transform:translateX(-50%);z-index:0;display:flex;flex-direction:column;align-items:center;margin:0;font-family:var(--disp);font-style:normal;font-weight:800;font-size:clamp(64px,10.5vw,200px);font-size:41cqh;line-height:.8;letter-spacing:-.05em;color:var(--crimson);white-space:nowrap;mix-blend-mode:multiply;pointer-events:none;user-select:none;-webkit-user-select:none;text-transform:none;text-align:center;direction:ltr;unicode-bidi:isolate;font-kerning:normal}
+.hero__figure .hero__backword{position:absolute;left:50%;bottom:5%;transform:translateX(-50%);z-index:0;display:flex;flex-direction:column;align-items:center;margin:0;font-family:var(--disp);font-style:normal;font-weight:800;font-size:clamp(64px,10.5vw,200px);font-size:min(41cqh,calc((100vw - 44px)/2.6));line-height:.8;letter-spacing:-.05em;color:var(--crimson);white-space:nowrap;mix-blend-mode:multiply;pointer-events:none;user-select:none;-webkit-user-select:none;text-transform:none;text-align:center;direction:ltr;unicode-bidi:isolate;font-kerning:normal}
 .hero__figure .hero__backword>span{display:block}
 .hero__figure .hero__backword>span:nth-child(1){transform:rotate(-2.2deg) translateX(-2%)}
 .hero__figure .hero__backword>span:nth-child(2){transform:rotate(1.3deg) translateX(2.5%)}
-.hero__figure picture{position:relative;z-index:1;display:block}
+.hero__figure picture{position:relative;z-index:2;display:block}
+
+/* tablet (two-column hero): keep the wordmark inside its own column, clear of the copy */
+@media (min-width:701px) and (max-width:899px){.hero__figure .hero__backword{font-size:min(41cqh,15vw)}}
 
 /* the bottom of the cutout: a soft pool of shade on the paper so she stands, not floats */
-.hero__figure::after{content:"";position:absolute;left:22%;bottom:0;width:86%;height:36px;transform:translateX(-50%);background:radial-gradient(42% 44% at 50% 44%,rgba(76,32,20,.50),rgba(76,32,20,.24) 42%,rgba(76,32,20,0) 78%);filter:blur(6px);pointer-events:none;z-index:-1}
-@media (max-width:899px){.hero__figure::after{bottom:-11px;height:38px;width:104%;filter:blur(6px)}}
+.hero__figure::after{content:"";position:absolute;left:30%;bottom:-3px;width:40%;height:22px;transform:translateX(-50%);background:radial-gradient(50% 50% at 50% 50%,rgba(76,32,20,.72),rgba(76,32,20,.34) 46%,rgba(76,32,20,0) 82%);filter:blur(4px);pointer-events:none;z-index:1}
+@media (max-width:899px){.hero__figure::after{bottom:-6px;height:28px;width:46%;filter:blur(5px)}}
+
+/* hero portrait: the crimson wordmark reads through her (his 18:36 note) */
+.hero__figure img{opacity:.68}
 
 /* --- hero backdrop wordmark: staggered arrival (2026-12-19) --- */
 @keyframes wm-rise-a{from{opacity:0;transform:rotate(-2.2deg) translateX(-2%) translateY(16px)}to{opacity:1;transform:rotate(-2.2deg) translateX(-2%)}}
@@ -2061,11 +2067,3 @@ section[id],section[id] .shead,section[id] h2{scroll-margin-top:calc(var(--nav-h
 @media (prefers-reduced-motion:reduce){
   .hero.is-in .hero__figure .hero__backword>span{animation:none!important;opacity:1!important}
 }
-
-/* mobile hero: keep the crimson wordmark inside the visible viewport */
-@media (max-width:899px){
-  .hero__figure .hero__backword{font-size:clamp(58px,25vw,140px)}
-}
-
-/* hero portrait: the crimson wordmark reads through her (his 18:36 note) */
-.hero__figure img{opacity:.68}
