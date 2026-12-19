@@ -26,7 +26,6 @@ assets/img/nile.jpg   https://images.unsplash.com/12-1719659018185-8a239c35fb4a
 assets/img/pharaohs.jpg   https://images.unsplash.com/16-1683891043389-31a5ca0692f8
 assets/img/pigeon-keeper.jpg   https://images.unsplash.com/31-1599456671773-7a733a880728
 assets/img/shopfront.jpg   https://images.unsplash.com/25-1720807740635-c06c48ff5835
-assets/img/stall-dark.jpg   https://images.unsplash.com/32-1720553359883-43e221149b74
 assets/img/temple-door.jpg   https://images.unsplash.com/14-1762858341012-3664a9b434c4
 assets/img/tomato-stall.jpg   https://images.unsplash.com/24-1720807740685-d9cdcb0836a7
 assets/img/tomb.jpg   https://images.unsplash.com/13-1632944398987-494eebe663be
