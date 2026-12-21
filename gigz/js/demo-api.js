@@ -24,10 +24,10 @@
   window.gzDemoSetRole = function (role) { localStorage.setItem(ROLE_KEY, role); };
   window.gzDemoSignOut = function () { localStorage.removeItem(ROLE_KEY); location.href = 'index.html'; };
 
-  /* ---------- حسابات النسخة التجريبية ----------
-     النسخة دي استاتيكية ومفيش سيرفر، فالحساب اللي بيتعمل من الفورم بيتحفظ
-     هنا في المتصفح نفسه، ويفضل موجود بعد أي refresh. */
-  var ACC_KEY = 'gz_demo_accounts';
+  /* ---------- بروفايل النسخة التجريبية ----------
+     النسخة دي استاتيكية ومفيش سيرفر، فالحساب اللي بيتعمل من الفورم بروفايل
+     تجريبي بيتحفظ هنا في المتصفح نفسه: الاسم والدور بس. مفيش كلمة مرور
+     ولا أي حاجة سرية بتتحفظ أو بتتبعت في أي مكان. */
   var ACCT_KEY = 'gz_demo_account';
   var BUILTIN = {
     'student@gigz.app': { pass: 'Gigz#2026', role: 'student' },
@@ -36,8 +36,8 @@
     'admin@gigz.app': { pass: 'Gigz@1234', role: 'admin' }
   };
   var ROLE_PHOTO = { student: 'img/pp/f01.jpg', teacher: 'img/pp/m03.jpg', parent: 'img/pp/m23.jpg', admin: 'img/pp/f02.jpg' };
-  function accounts() { try { return JSON.parse(localStorage.getItem(ACC_KEY) || '{}') || {}; } catch (e) { return {}; } }
-  function saveAccounts(a) { try { localStorage.setItem(ACC_KEY, JSON.stringify(a)); } catch (e) {} }
+  /* نسخة أقدم كانت بتخزن كلمة مرور الحسابات اللي بتتعمل من الفورم — بنمسحها */
+  try { localStorage.removeItem('gz_demo_accounts'); } catch (e) {}
   function currentAccount() { try { return JSON.parse(localStorage.getItem(ACCT_KEY) || 'null'); } catch (e) { return null; } }
   function setSession(acc) {
     try {
@@ -47,7 +47,7 @@
   }
   function userOf(acc) {
     return {
-      id: acc.id || 1, name: acc.name || 'مستخدم GigZ', email: acc.email,
+      id: acc.id || 1, name: acc.name || 'مستخدم GigZ', email: acc.email || '',
       role: acc.role || 'student', stage: 'الثانوية العامة', grade: 'الصف الثالث الثانوي',
       color: '#2f6bff', photo: ROLE_PHOTO[acc.role] || ROLE_PHOTO.student, settings: {}
     };
@@ -90,20 +90,16 @@
       try { if (init && init.body) payload = JSON.parse(init.body) || {}; } catch (e) {}
 
       if (p === '/api/auth/register' && method === 'POST') {
-        var remail = String(payload.email || '').trim().toLowerCase();
-        var rpass = String(payload.password || '');
-        if (!remail || !rpass) return reply(400, { error: 'اكتب البريد وكلمة المرور' });
+        var rname = String(payload.name || '').trim();
+        if (!rname) return reply(400, { error: 'اكتب اسمك الأول' });
         var rrole = payload.role === 'teacher' || payload.role === 'parent' ? payload.role : 'student';
-        var all = accounts();
-        var acc = { id: Date.now(), name: String(payload.name || '').trim() || remail.split('@')[0], email: remail, pass: rpass, role: rrole };
-        all[remail] = acc; saveAccounts(all); setSession(acc);
+        var acc = { id: Date.now(), name: rname, role: rrole };
+        setSession(acc);
         return reply(200, { user: userOf(acc), demo: true });
       }
       if (p === '/api/auth/login' && method === 'POST') {
         var lemail = String(payload.email || '').trim().toLowerCase();
         var lpass = String(payload.password || '');
-        var savedAcc = accounts()[lemail];
-        if (savedAcc && savedAcc.pass === lpass) { setSession(savedAcc); return reply(200, { user: userOf(savedAcc), demo: true }); }
         var bi = BUILTIN[lemail];
         if (bi && bi.pass === lpass) {
           setSession({ email: lemail, name: demoUserFor(bi.role).name, role: bi.role });
