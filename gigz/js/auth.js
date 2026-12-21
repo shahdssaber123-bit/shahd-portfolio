@@ -56,6 +56,9 @@
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || 'حصل خطأ، جرّب تاني');
+      if (data.user && data.user.role) {
+        try { localStorage.setItem('gz_demo_role', data.user.role); } catch (e) {}
+      }
       location.replace('app.html');
     } catch (err) {
       showError(err.message);

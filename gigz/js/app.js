@@ -16,7 +16,7 @@ async function api(path, { method = 'GET', body } = {}) {
     headers: body ? { 'Content-Type': 'application/json' } : undefined,
     body: body ? JSON.stringify(body) : undefined,
   });
-  if (res.status === 401) { location.replace('/'); throw new Error('انتهت الجلسة'); }
+  if (res.status === 401) { location.replace('index.html'); throw new Error('انتهت الجلسة'); }
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(data.error || 'حصل خطأ غير متوقع');
   return data;
@@ -857,7 +857,7 @@ const ACTIONS = {
 
   async logout() {
     await api('/api/auth/logout', { method: 'POST' });
-    location.replace('/');
+    location.replace('index.html');
   },
 
   lesson(el) {
@@ -872,7 +872,7 @@ const ACTIONS = {
       </div>
       <div class="lm-stage">
         <video id="lessonVideo" controls playsinline preload="metadata"
-          src="/media/sample.mp4"></video>
+          src="media/sample.mp4"></video>
       </div>
       <div class="lm-bar">
         <span class="lm-lbl">${icon('play')} سرعة التشغيل</span>
@@ -1222,9 +1222,9 @@ async function init() {
 
   try {
     const me = await api('/api/me');
-    if (!me.user) { location.replace('/'); return; }
+    if (!me.user) { location.replace('index.html'); return; }
     state.user = me.user;
-  } catch { location.replace('/'); return; }
+  } catch { location.replace('index.html'); return; }
 
   paintUser();
   refreshBell();

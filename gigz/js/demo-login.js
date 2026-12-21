@@ -24,12 +24,8 @@
   }
   var EMAIL_OF = { student: 'student@gigz.app', teacher: 'teacher@gigz.app', parent: 'parent@gigz.app', admin: 'admin@gigz.app' };
   function go(role) {
-    try { localStorage.setItem('gz_demo_role', role); } catch (e) {}
-    var email = EMAIL_OF[role];
-    var pass = email && DEMO[email] ? DEMO[email].pass : '';
-    realLogin(email, pass, function (ok) {
-      location.href = ok ? 'app' : 'app.html';
-    });
+    try { localStorage.setItem('gz_demo_role', role); localStorage.removeItem('gz_demo_account'); } catch (e) {}
+    location.href = 'app.html';
   }
   function boot() {
     var burger = document.getElementById('lpBurger');
@@ -56,45 +52,7 @@
     document.querySelectorAll('[data-demo]').forEach(function (b) {
       b.addEventListener('click', function () { go(b.getAttribute('data-demo')); });
     });
-    var form = document.querySelector('.lp-auth form');
-    if (form) {
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        var email = (form.querySelector('#email') || {}).value || '';
-        var pass = (form.querySelector('#password') || {}).value || '';
-        var name = (form.querySelector('#name') || {}).value || '';
-        var mode = form.dataset.mode || 'login';
-        if (mode === 'register') {
-          if (!name.trim() || !email.trim() || pass.length < 8) {
-            alert('اكتب الاسم والبريد وكلمة مرور ٨ حروف على الأقل');
-            return;
-          }
-          try {
-            localStorage.setItem('gz_demo_account', JSON.stringify({ name: name, email: email }));
-            localStorage.setItem('gz_demo_role', 'student');
-          } catch (err) {}
-          location.href = 'app.html';
-          return;
-        }
-        var acc = DEMO[email.trim().toLowerCase()];
-        if (acc && acc.pass === pass) { go(acc.role); return; }
-        var went = false;
-        realLogin(email.trim(), pass, function (ok) {
-          if (ok) { went = true; location.href = 'app'; }
-        });
-        setTimeout(function () {
-          if (went) return;
-          var saved2 = null;
-          try { saved2 = JSON.parse(localStorage.getItem('gz_demo_account') || 'null'); } catch (err) {}
-          if (saved2 && saved2.email === email.trim()) { go('student'); }
-        }, 900);
-        return;
-        var saved = null;
-        try { saved = JSON.parse(localStorage.getItem('gz_demo_account') || 'null'); } catch (err) {}
-        if (saved && saved.email === email.trim()) { go('student'); return; }
-        alert('الحساب ده مش موجود في النسخة التجريبية. استخدم واحد من الحسابات التجريبية فوق.');
-      });
-    }
+    /* الفورم نفسه بيتعامل معاه auth.js — هنا بس الأزرار السريعة والقائمة. */
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

@@ -307,7 +307,7 @@
     },
     async logout() {
       await api('/api/auth/logout', { method: 'POST' });
-      location.replace('/');
+      location.replace('index.html');
     },
   });
 
