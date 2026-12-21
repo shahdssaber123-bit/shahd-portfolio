@@ -7,6 +7,9 @@
   const errBox = document.getElementById('authError');
   const nameField = document.getElementById('nameField');
   const roleField = document.getElementById('roleField');
+  const emailField = document.getElementById('emailField');
+  const passwordField = document.getElementById('passwordField');
+  const demoNote = document.getElementById('demoProfileNote');
   let mode = 'login';
 
   // لو داخل بالفعل → الداشبورد
@@ -21,10 +24,13 @@
       document.querySelectorAll('.auth-tabs button').forEach((x) => x.classList.toggle('active', x === b));
       const reg = mode === 'register';
       title.textContent = reg ? 'حساب جديد' : 'تسجيل الدخول';
-      sub.textContent = reg ? 'اعمل حسابك في دقيقة وابدأ التعلم' : 'أهلًا بيك تاني في GigZ';
+      sub.textContent = reg ? 'اكتب اسمك واختار دورك وهتدخل على طول' : 'أهلًا بيك تاني في GigZ';
       btn.textContent = reg ? 'إنشاء الحساب' : 'دخول';
       nameField.style.display = reg ? 'flex' : 'none';
       roleField.style.display = reg ? 'flex' : 'none';
+      if (emailField) emailField.style.display = reg ? 'none' : 'flex';
+      if (passwordField) passwordField.style.display = reg ? 'none' : 'flex';
+      if (demoNote) demoNote.style.display = reg ? 'block' : 'none';
       errBox.style.display = 'none';
     });
   });
@@ -37,13 +43,18 @@
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     errBox.style.display = 'none';
-    const payload = {
-      email: form.email.value.trim(),
-      password: form.password.value,
-    };
+    const payload = {};
     if (mode === 'register') {
+      /* حساب النسخة التجريبية: اسم ودور بس، مفيش كلمة مرور ولا بريد */
       payload.name = form.name.value.trim();
       payload.role = form.role.value;
+      if (!payload.name) {
+        showError('اكتب اسمك الأول');
+        return;
+      }
+    } else {
+      payload.email = form.email.value.trim();
+      payload.password = form.password.value;
     }
     btn.disabled = true;
     btn.textContent = 'لحظة…';
